@@ -123,36 +123,23 @@ function generarHashPin(pin) {
   }
 
   function leerDesbloqueados() {
-    const ids = new Set(desbloqueadosMemoria);
-    try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
-      const parsed = raw ? JSON.parse(raw) : [];
-      if (Array.isArray(parsed)) {
-        parsed.forEach((item) => ids.add(String(item)));
-      }
-    } catch {
-      // Si localStorage está bloqueado en el teléfono, sigue funcionando en memoria
-    }
-    return ids;
+    return new Set();
   }
 
-  function guardarDesbloqueado(id) {
-    const key = String(id);
-    desbloqueadosMemoria.add(key);
-    try {
-      const actuales = leerDesbloqueados();
-      actuales.add(key);
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(actuales)));
-    } catch {
-      // Ignorar si el almacenamiento está restringido
-    }
-  }
+  function guardarDesbloqueado(_id) {}
 
   function marcarDesbloqueado(card) {
-    card.classList.remove('bloqueado');
-    card.classList.add('desbloqueado');
+    const tienePin = Boolean((card.dataset.pinHash || '').trim());
     const badge = card.querySelector('[data-pin-badge]');
-    if (badge) badge.textContent = '✓ Libre';
+    if (!tienePin) {
+      card.classList.remove('bloqueado');
+      card.classList.add('desbloqueado');
+      if (badge) badge.textContent = '🔒 PIN';
+    } else {
+      card.classList.remove('desbloqueado');
+      card.classList.add('bloqueado');
+      if (badge) badge.textContent = '🔒 PIN';
+    }
   }
 
   function abrirModalSobre(card) {

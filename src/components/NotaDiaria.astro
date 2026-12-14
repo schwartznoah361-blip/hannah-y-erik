@@ -223,11 +223,11 @@ import { NOTAS_DIARIAS, CONFIG } from '../data/contenido.js';
       if (d < diaHoy) {
         celda.className = 'cal-celda cal-pasado';
         celda.title = `Día ${d} completado`;
-        celda.innerHTML = `<span class="mini-corazon" aria-hidden="true">â™¥</span><span class="num-superpuesto">${d}</span>`;
+        celda.innerHTML = `<span class="mini-corazon" aria-hidden="true">♥</span><span class="num-superpuesto">${d}</span>`;
       } else if (d === diaHoy) {
         celda.className = 'cal-celda cal-hoy';
         celda.setAttribute('aria-current', 'date');
-        celda.innerHTML = `<span class="hoy-corazon" aria-hidden="true">â™¥</span><span class="hoy-numero">${d}</span>`;
+        celda.innerHTML = `<span class="hoy-corazon" aria-hidden="true">♥</span><span class="hoy-numero">${d}</span>`;
       } else {
         celda.className = `cal-celda cal-futuro ${esDomingo ? 'cal-domingo' : ''}`;
         celda.textContent = String(d);
@@ -253,7 +253,7 @@ import { NOTAS_DIARIAS, CONFIG } from '../data/contenido.js';
   const corazonCard = document.getElementById('corazon-frase-card');
   const lluviaFloresWrap = document.getElementById('lluvia-flores-wrap');
 
-  const FLORES = ['âœ¿', 'â€', 'â', 'âœ¾'];
+  const FLORES = ['✿', '❀', '❁'];
   const COLORES_FLORES = ['#E3B3A9', '#DA9832', '#6D1615', '#739899', '#D87A74'];
 
   function lanzarLluviaDeFlores() {

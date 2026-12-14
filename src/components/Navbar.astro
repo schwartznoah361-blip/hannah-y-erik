@@ -1,0 +1,91 @@
+---
+const pathname = Astro.url.pathname;
+
+const links = [
+  { href: "/", label: "Inicio" },
+  { href: "/sobres", label: "10 Sobres" },
+  { href: "/vinilos", label: "5 Vinilos" },
+  { href: "/nota-diaria", label: "Nota del Día" },
+  { href: "/pizarra", label: "Pizarra" },
+  { href: "/carta", label: "🔒 Carta" }
+];
+---
+
+<nav class="top-nav" aria-label="Secciones principales">
+  <div class="nav-inner">
+    <a href="/" class="nav-brand script-font">Hannah & Erik</a>
+
+    <ul class="nav-links">
+      {links.map((item) => {
+        const isActive =
+          item.href === "/"
+            ? pathname === "/" || pathname === ""
+            : pathname.startsWith(item.href);
+
+        return (
+          <li>
+            <a href={item.href} class:list={["nav-link sans-caps", { active: isActive }]}>
+              {item.label}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</nav>
+
+<style>
+  .top-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(248, 244, 236, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(218, 152, 50, 0.45);
+    padding: 0.75rem 1.25rem;
+  }
+
+  .nav-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .nav-brand {
+    font-size: 1.85rem;
+    color: var(--vino);
+    text-decoration: none;
+    line-height: 1;
+  }
+
+  .nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem 1.1rem;
+    flex-wrap: wrap;
+  }
+
+  .nav-link {
+    text-decoration: none;
+    color: var(--teal-profundo);
+    padding: 0.4rem 0.35rem;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+    font-size: 0.68rem;
+  }
+
+  .nav-link:hover {
+    color: var(--vino);
+  }
+
+  .nav-link.active {
+    color: var(--vino);
+    border-bottom-color: var(--dorado);
+    font-weight: 500;
+  }
+</style>

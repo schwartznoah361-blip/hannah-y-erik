@@ -1,0 +1,594 @@
+---
+import { CONFIG } from '../data/contenido.js';
+---
+
+<header class="editorial-canvas">
+  <div class="collage-board">
+
+    <!-- 1. SOBRE SUPERIOR ABIERTO -->
+    <div class="layer-item item-sobre-top">
+      <img src="/assets/sobre-superior.png" alt="Sobre superior" class="img-clean blend-white" />
+    </div>
+
+    <!-- RAMO 1 -->
+    <div class="layer-item item-ramo-1">
+      <img src="/assets/ramo-1.png" alt="" aria-hidden="true" class="img-clean" />
+    </div>
+
+    <!-- 2. TARJETA PRINCIPAL (HANNAH AND ERIK) -->
+    <div class="layer-item item-tarjeta-principal">
+      <img src="/assets/tarjeta-principal.png" alt="Tarjeta principal" class="img-clean" />
+      <div class="overlay-center text-principal">
+        <p class="sans-caps k-small">NUESTRA HISTORIA EN</p>
+        <h1 class="script-font t-names">
+          {CONFIG.nombre1}
+          <span class="script-font t-and">and</span>
+          {CONFIG.nombre2}
+        </h1>
+        <p class="sans-caps k-small">{CONFIG.dia} DE {CONFIG.mes.toUpperCase()}</p>
+      </div>
+    </div>
+
+    <!-- RAMO 2 -->
+    <div class="layer-item item-ramo-2">
+      <img src="/assets/ramo-2.png" alt="" aria-hidden="true" class="img-clean" />
+    </div>
+
+    <!-- 3. POLAROID 1 -->
+    <div class="layer-item item-polaroid-1">
+      <img src="/assets/polaroid-1.png" alt="Recuerdo 1" class="img-clean" />
+    </div>
+
+    <!-- 4. TARJETA FECHA (NOVIEMBRE 30) -->
+    <div class="layer-item item-tarjeta-fecha">
+      <img src="/assets/tarjeta-fecha.png" alt="Fecha especial" class="img-clean blend-white" />
+      <div class="overlay-center text-fecha">
+        <span class="script-font f-mes">{CONFIG.mes}</span>
+        <span class="f-dia">{CONFIG.dia}</span>
+        <span class="sans-caps f-tag">POR SIEMPRE</span>
+        <span class="script-font f-sub">Juntos</span>
+      </div>
+    </div>
+
+    <!-- RAMO 3 -->
+    <div class="layer-item item-ramo-3">
+      <img src="/assets/ramo-3.png" alt="" aria-hidden="true" class="img-clean" />
+    </div>
+
+    <!-- 5. TIRA DE FOTOS -->
+    <div class="layer-item item-tira-fotos">
+      <img src="/assets/tira-fotos.png" alt="Tira de fotos" class="img-clean" />
+    </div>
+
+    <!-- 6. SELLO FESTONEADO -> 10 SOBRES -->
+    <a href="/sobres" class="layer-item item-sello-festoneado">
+      <img src="/assets/sello-festoneado.png" alt="Abrir 10 Sobres" class="img-clean" />
+      <div class="overlay-center text-flor">
+        <span class="sans-caps flor-top">ABRIR</span>
+        <span class="sans-caps flor-mid">LOS 10</span>
+        <span class="script-font flor-big">Sobres</span>
+      </div>
+    </a>
+
+    <!-- 7. SELLO GRANDE -->
+    <div class="layer-item item-sello-grande">
+      <img src="/assets/sello-grande.png" alt="" aria-hidden="true" class="img-clean" />
+    </div>
+
+    <!-- 8. SOBRE HORIZONTAL + NOTA DIARIA -->
+    <a href="/nota-diaria" class="layer-item item-sobre-horiz">
+      <img src="/assets/sobre-horizontal.png" alt="Nota Diaria" class="img-clean blend-white" />
+      <div class="nota-card-float">
+        <span class="sans-caps n-top">CADA DÍA</span>
+        <span class="script-font n-mid">Nota Diaria</span>
+        <span class="script-font n-bot">Leer hoy</span>
+      </div>
+    </a>
+
+    <!-- RAMO 4 -->
+    <div class="layer-item item-ramo-4">
+      <img src="/assets/ramo-4.png" alt="" aria-hidden="true" class="img-clean" />
+    </div>
+
+    <!-- 9. POLAROID 2 + ETIQUETA CON PLAY (5 VINILOS) -->
+    <div class="layer-item item-vinilos-group">
+      <a href="/vinilos" class="pol2-link">
+        <img src="/assets/polaroid-2.png" alt="Polaroid 2" class="img-clean" />
+      </a>
+      <a href="/vinilos" class="etiqueta-editorial etiqueta-vinilos">
+        <span class="play-sello" aria-hidden="true">▶</span>
+        <span class="etiqueta-texto">
+          <small class="sans-caps">ESCUCHAR</small>
+          <strong class="script-font">5 Vinilos</strong>
+        </span>
+      </a>
+    </div>
+
+    <!-- 10. POLAROID 3 + ETIQUETA (PIZARRA) -->
+    <div class="layer-item item-pizarra-group">
+      <a href="/pizarra" class="pol3-link">
+        <img src="/assets/polaroid-3.png" alt="Polaroid 3" class="img-clean" />
+      </a>
+      <a href="/pizarra" class="etiqueta-editorial etiqueta-pizarra">
+        <span class="tiza-sello" aria-hidden="true">✎</span>
+        <span class="etiqueta-texto">
+          <small class="sans-caps">DIBUJAR</small>
+          <strong class="script-font">Pizarra</strong>
+        </span>
+      </a>
+    </div>
+
+    <!-- 11. ESTAMPILLA -->
+    <div class="layer-item item-estampilla">
+      <img src="/assets/estampilla.png" alt="Estampilla" class="img-clean" />
+    </div>
+
+    <!-- 12. FIRMA INFERIOR -->
+    <div class="footer-credits">
+      <p class="sans-caps c-top">CON CARIÑO</p>
+      <p class="script-font c-names">{CONFIG.nombre1} & {CONFIG.nombre2}</p>
+      <p class="sans-caps c-date">{CONFIG.dia} DE {CONFIG.mes.toUpperCase()}</p>
+    </div>
+
+  </div>
+</header>
+
+<style>
+  .editorial-canvas {
+  position: relative;
+  background-color: var(--papel-crema, #FAF6F0);
+  padding: 2rem 0.5rem 4rem;
+  overflow-x: hidden;
+}
+
+  .collage-board {
+    position: relative;
+    width: 480px;
+    max-width: 100%;
+    height: 1380px;
+    margin: 0 auto;
+  }
+
+  .layer-item {
+    position: absolute;
+    display: block;
+    text-decoration: none;
+  }
+
+  .img-clean {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.16));
+  }
+
+  .blend-white {
+    mix-blend-mode: multiply;
+  }
+
+  .overlay-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1rem;
+  }
+
+  /* 1. Sobre superior */
+  .item-sobre-top {
+    top: 0;
+    left: 2%;
+    width: 62%;
+    z-index: 2;
+  }
+
+  /* Ramo 1 */
+  .item-ramo-1 {
+    top: 145px;
+    left: -2%;
+    width: 32%;
+    z-index: 5;
+    pointer-events: none;
+  }
+
+  /* 2. Tarjeta principal */
+  .item-tarjeta-principal {
+    top: 155px;
+    right: 2%;
+    width: 58%;
+    z-index: 4;
+  }
+
+  .text-principal {
+    padding: 2.2rem 1.4rem;
+  }
+
+  .k-small {
+    font-size: 0.54rem;
+    letter-spacing: 0.2em;
+    color: var(--azul-pizarra);
+  }
+
+  .t-names {
+    font-size: 2.7rem;
+    color: var(--tinta);
+    line-height: 0.9;
+    margin: 0.45rem 0;
+  }
+
+  .t-and {
+    display: block;
+    font-size: 1.35rem;
+    color: var(--vino);
+    margin: 0.1rem 0;
+  }
+
+  /* Ramo 2 */
+  .item-ramo-2 {
+    top: 120px;
+    right: -3%;
+    width: 34%;
+    z-index: 6;
+    pointer-events: none;
+  }
+
+  /* 3. Polaroid 1 */
+  .item-polaroid-1 {
+    top: 270px;
+    left: 6%;
+    width: 38%;
+    transform: rotate(-6deg);
+    z-index: 3;
+  }
+
+  /* 4. Tarjeta fecha */
+  .item-tarjeta-fecha {
+    top: 410px;
+    left: 1%;
+    width: 46%;
+    transform: rotate(-4deg);
+    z-index: 6;
+  }
+
+  .text-fecha {
+    padding: 1rem;
+  }
+
+  .f-mes {
+    font-size: 1.75rem;
+    color: var(--vino);
+    line-height: 1;
+  }
+
+  .f-dia {
+    font-size: 2.3rem;
+    font-weight: 600;
+    font-style: italic;
+    color: var(--teal-profundo);
+    line-height: 1.05;
+  }
+
+  .f-tag {
+    font-size: 0.5rem;
+    color: var(--azul-pizarra);
+    margin-top: 0.2rem;
+  }
+
+  .f-sub {
+    font-size: 1.4rem;
+    color: var(--dorado);
+    line-height: 1;
+  }
+
+  /* Ramo 3 */
+  .item-ramo-3 {
+    top: 500px;
+    left: -3%;
+    width: 30%;
+    z-index: 7;
+    pointer-events: none;
+  }
+
+  /* 5. Tira de fotos */
+  .item-tira-fotos {
+    top: 455px;
+    left: 36%;
+    width: 28%;
+    transform: rotate(8deg);
+    z-index: 5;
+  }
+
+  /* 6. Flor / Sello festoneado (10 Sobres) */
+  .item-sello-festoneado {
+    top: 545px;
+    left: 48%;
+    width: 44%;
+    z-index: 8;
+    transition: transform 0.25s ease;
+  }
+
+  .item-sello-festoneado:hover {
+    transform: scale(1.05);
+  }
+
+  .flor-top, .flor-mid {
+    font-size: 0.52rem;
+    color: var(--vino);
+    font-weight: 600;
+  }
+
+  .flor-big {
+    font-size: 2rem;
+    color: var(--vino);
+    line-height: 0.95;
+    text-shadow: 0 1px 6px rgba(255, 255, 255, 0.9);
+  }
+
+  /* 7. Sello grande derecha */
+  .item-sello-grande {
+    top: 635px;
+    right: -14%;
+    width: 42%;
+    z-index: 9;
+    pointer-events: none;
+  }
+
+  /* 8. Sobre horizontal + nota */
+  .item-sobre-horiz {
+    top: 765px;
+    left: 4%;
+    width: 74%;
+    z-index: 7;
+    transition: transform 0.25s ease;
+  }
+
+  .item-sobre-horiz:hover {
+    transform: translateY(-3px);
+  }
+
+  .nota-card-float {
+    position: absolute;
+    right: -6%;
+    top: 16%;
+    width: 52%;
+    background: #FFFDF9;
+    border: 1px solid rgba(218, 152, 50, 0.6);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.16);
+    padding: 0.85rem 0.6rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: rotate(2deg);
+  }
+
+  .n-top {
+    font-size: 0.52rem;
+    color: var(--azul-pizarra);
+  }
+
+  .n-mid {
+    font-size: 1.85rem;
+    color: var(--vino);
+    line-height: 1;
+    margin: 0.2rem 0;
+  }
+
+  .n-bot {
+    font-size: 1.15rem;
+    color: var(--teal-profundo);
+  }
+
+  /* Ramo 4 */
+  .item-ramo-4 {
+    top: 785px;
+    right: -2%;
+    width: 30%;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  /* 9. Polaroid 2 + etiqueta Play para Vinilos */
+  .item-vinilos-group {
+    top: 985px;
+    left: 3%;
+    width: 46%;
+    z-index: 8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .pol2-link {
+    display: block;
+    width: 100%;
+    transform: rotate(-7deg);
+    transition: transform 0.25s ease;
+  }
+
+  .pol2-link:hover {
+    transform: rotate(-4deg) scale(1.03);
+  }
+
+  /* 10. Polaroid 3 + etiqueta para Pizarra */
+  .item-pizarra-group {
+    top: 970px;
+    right: 6%;
+    width: 44%;
+    z-index: 7;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .pol3-link {
+    display: block;
+    width: 100%;
+    transform: rotate(5deg);
+    transition: transform 0.25s ease;
+  }
+
+  .pol3-link:hover {
+    transform: rotate(3deg) scale(1.03);
+  }
+
+  /* Etiquetas editoriales estilo papelería romántica */
+  .etiqueta-editorial {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.42rem 0.85rem;
+    background: #FFFDF9;
+    border-radius: 4px;
+    text-decoration: none;
+    box-shadow: 0 10px 22px rgba(43, 36, 32, 0.14);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .etiqueta-editorial::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border-radius: 2px;
+    pointer-events: none;
+  }
+
+  .etiqueta-editorial:hover {
+    transform: translateY(-3px) rotate(-1deg);
+    box-shadow: 0 14px 26px rgba(43, 36, 32, 0.2);
+  }
+
+  .etiqueta-vinilos {
+    color: var(--teal-profundo);
+    transform: rotate(-2deg);
+  }
+
+  .etiqueta-vinilos::before {
+    border: 1px solid rgba(115, 152, 153, 0.65);
+  }
+
+  .play-sello {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1px solid var(--dorado);
+    background: rgba(109, 22, 21, 0.08);
+    color: var(--vino);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    padding-left: 2px;
+    flex-shrink: 0;
+  }
+
+  .etiqueta-pizarra {
+    color: var(--azul-pizarra);
+    transform: rotate(2deg);
+  }
+
+  .etiqueta-pizarra::before {
+    border: 1px solid rgba(218, 152, 50, 0.65);
+  }
+
+  .tiza-sello {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1px solid var(--rosa-empolvado);
+    background: rgba(227, 179, 169, 0.22);
+    color: var(--vino);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    flex-shrink: 0;
+  }
+
+  .etiqueta-texto {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    line-height: 1.05;
+  }
+
+  .etiqueta-texto small {
+    font-size: 0.46rem;
+    letter-spacing: 0.2em;
+    color: var(--azul-pizarra);
+  }
+
+  .etiqueta-texto strong {
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--vino);
+  }
+
+  /* 11. Estampilla */
+  .item-estampilla {
+    top: 1175px;
+    right: 2%;
+    width: 20%;
+    transform: rotate(10deg);
+    z-index: 10;
+  }
+
+  /* 12. Firma inferior */
+  .footer-credits {
+    position: absolute;
+    bottom: 12px;
+    left: 0;
+    right: 0;
+    text-align: center;
+  }
+
+  .c-top, .c-date {
+    font-size: 0.58rem;
+    color: var(--azul-pizarra);
+  }
+
+  .c-names {
+    font-size: 2.2rem;
+    color: var(--vino);
+    line-height: 1.1;
+    margin: 0.2rem 0;
+  }
+
+  @media (max-width: 500px) {
+    .collage-board {
+      width: 360px;
+      height: 1080px;
+    }
+    .item-ramo-1 { top: 110px; }
+    .item-tarjeta-principal { top: 118px; }
+    .t-names { font-size: 2.1rem; }
+    .item-ramo-2 { top: 90px; }
+    .item-polaroid-1 { top: 205px; }
+    .item-tarjeta-fecha { top: 315px; }
+    .f-mes { font-size: 1.4rem; }
+    .f-dia { font-size: 1.8rem; }
+    .item-ramo-3 { top: 385px; }
+    .item-tira-fotos { top: 350px; }
+    .item-sello-festoneado { top: 420px; }
+    .flor-big { font-size: 1.55rem; }
+    .item-sello-grande { top: 495px; }
+    .item-sobre-horiz { top: 595px; }
+    .n-mid { font-size: 1.45rem; }
+    .item-ramo-4 { top: 610px; }
+    .item-vinilos-group { top: 765px; gap: 0.35rem; }
+    .item-pizarra-group { top: 755px; gap: 0.35rem; }
+    .etiqueta-editorial { padding: 0.35rem 0.65rem; gap: 0.4rem; }
+    .play-sello, .tiza-sello { width: 20px; height: 20px; font-size: 0.58rem; }
+    .etiqueta-texto small { font-size: 0.4rem; }
+    .etiqueta-texto strong { font-size: 1.15rem; }
+    .item-estampilla { top: 915px; right: 1%; }
+  }
+</style>

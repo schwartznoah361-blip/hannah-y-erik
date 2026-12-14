@@ -1,0 +1,386 @@
+---
+import { VINILOS } from '../data/contenido.js';
+
+const NOTAS_LLUVIA = [
+  { simbolo: '♪', left: '4%', tam: '1.35rem', dur: '11s', delay: '0s', color: 'var(--vino)' },
+  { simbolo: '♫', left: '9%', tam: '1.65rem', dur: '13s', delay: '-4.5s', color: 'var(--dorado)' },
+  { simbolo: '♩', left: '14%', tam: '1.2rem', dur: '10s', delay: '-8.2s', color: 'var(--teal-profundo)' },
+  { simbolo: '♬', left: '19%', tam: '1.5rem', dur: '12.5s', delay: '-2.3s', color: 'var(--salvia-gris)' },
+  { simbolo: '♪', left: '24%', tam: '1.4rem', dur: '14s', delay: '-9.7s', color: 'var(--vino)' },
+  { simbolo: '♫', left: '29%', tam: '1.7rem', dur: '11.5s', delay: '-6.1s', color: 'var(--dorado)' },
+  { simbolo: '♩', left: '34%', tam: '1.25rem', dur: '13.5s', delay: '-1.4s', color: 'var(--teal-profundo)' },
+  { simbolo: '♬', left: '39%', tam: '1.55rem', dur: '10.8s', delay: '-7.4s', color: 'var(--vino)' },
+  { simbolo: '♪', left: '44%', tam: '1.3rem', dur: '12.2s', delay: '-3.8s', color: 'var(--salvia-gris)' },
+  { simbolo: '♫', left: '49%', tam: '1.6rem', dur: '14.5s', delay: '-10.5s', color: 'var(--dorado)' },
+  { simbolo: '♩', left: '54%', tam: '1.35rem', dur: '11.2s', delay: '-5.2s', color: 'var(--teal-profundo)' },
+  { simbolo: '♬', left: '59%', tam: '1.45rem', dur: '13.2s', delay: '-0.9s', color: 'var(--vino)' },
+  { simbolo: '♪', left: '64%', tam: '1.7rem', dur: '10.6s', delay: '-8.9s', color: 'var(--dorado)' },
+  { simbolo: '♫', left: '69%', tam: '1.25rem', dur: '12.8s', delay: '-4.1s', color: 'var(--salvia-gris)' },
+  { simbolo: '♩', left: '74%', tam: '1.55rem', dur: '14.2s', delay: '-6.8s', color: 'var(--vino)' },
+  { simbolo: '♬', left: '79%', tam: '1.35rem', dur: '11.7s', delay: '-2.7s', color: 'var(--teal-profundo)' },
+  { simbolo: '♪', left: '84%', tam: '1.65rem', dur: '13.6s', delay: '-9.3s', color: 'var(--dorado)' },
+  { simbolo: '♫', left: '89%', tam: '1.3rem', dur: '10.9s', delay: '-5.7s', color: 'var(--salvia-gris)' },
+  { simbolo: '♩', left: '93%', tam: '1.5rem', dur: '12.4s', delay: '-1.9s', color: 'var(--vino)' },
+  { simbolo: '♬', left: '97%', tam: '1.2rem', dur: '13.8s', delay: '-7.9s', color: 'var(--teal-profundo)' },
+  { simbolo: '♪', left: '11%', tam: '1.45rem', dur: '14.8s', delay: '-11.4s', color: 'var(--dorado)' },
+  { simbolo: '♫', left: '41%', tam: '1.35rem', dur: '12.1s', delay: '-9.1s', color: 'var(--teal-profundo)' },
+  { simbolo: '♩', left: '67%', tam: '1.6rem', dur: '11.4s', delay: '-3.2s', color: 'var(--salvia-gris)' },
+  { simbolo: '♬', left: '87%', tam: '1.4rem', dur: '13.1s', delay: '-6.4s', color: 'var(--vino)' },
+];
+---
+
+<section id="vinilos" class="section-vinilos">
+  <!-- Lluvia de notas musicales en el fondo con baja opacidad -->
+  <div class="notas-ambiente" aria-hidden="false">
+    {NOTAS_LLUVIA.map((n) => (
+      <button
+        type="button"
+        class="nota-flotante"
+        data-nota-sparkle
+        style={`left:${n.left}; font-size:${n.tam}; animation-duration:${n.dur}; animation-delay:${n.delay}; color:${n.color};`}
+        aria-label="Nota musical decorativa"
+        tabindex="-1"
+      >
+        {n.simbolo}
+      </button>
+    ))}
+  </div>
+
+  <div class="container vinilos-contenido">
+    <p class="sans-caps section-kicker">NUESTRA BANDA SONORA</p>
+    <h2 class="script-font section-title">Cinco Canciones Para Ti</h2>
+    <p class="section-desc">Haz clic sobre cualquier vinilo para hacerlo girar y escuchar nuestra canción.</p>
+
+    <div class="vinyls-row">
+      {VINILOS.map((vinilo) => (
+        <div class="vinyl-item">
+          <button
+            type="button"
+            class="vinyl-disc"
+            data-audio={vinilo.audioUrl}
+            data-id={vinilo.id}
+            aria-label={`Reproducir ${vinilo.titulo}`}
+          >
+            <div class="vinyl-grooves"></div>
+            <div class="vinyl-label" style={`background-color: ${vinilo.colorEtiqueta};`}>
+              <span class="vinyl-hole"></span>
+            </div>
+          </button>
+          <h3 class="vinyl-title">{vinilo.titulo}</h3>
+          <p class="sans-caps vinyl-artist">{vinilo.artista}</p>
+        </div>
+      ))}
+    </div>
+
+    <audio id="vinilo-audio" preload="none"></audio>
+  </div>
+</section>
+
+<script>
+  const seccionVinilos = document.getElementById('vinilos');
+  const notasBotones = Array.from(document.querySelectorAll('[data-nota-sparkle]'));
+  const discos = Array.from(document.querySelectorAll('.vinyl-disc'));
+  const audioEl = document.getElementById('vinilo-audio');
+
+  const COLORES_CHISPA = ['#6D1615', '#DA9832', '#04474B', '#739899', '#E3B3A9'];
+  const ESTRELLAS = ['✦', '✧', '★', '✶'];
+
+  function lanzarConfetiYEstrellas(x, y) {
+    if (!seccionVinilos) return;
+    const rect = seccionVinilos.getBoundingClientRect();
+    const origenX = x - rect.left;
+    const origenY = y - rect.top;
+
+    const totalParticulas = 18;
+    for (let i = 0; i < totalParticulas; i++) {
+      const esEstrella = i % 2 === 0;
+      const part = document.createElement('span');
+      part.className = esEstrella ? 'sparkle-estrella' : 'sparkle-confeti';
+
+      const angulo = (Math.PI * 2 * i) / totalParticulas + (Math.random() - 0.5) * 0.45;
+      const distancia = 38 + Math.random() * 68;
+      const dx = `${Math.cos(angulo) * distancia}px`;
+      const dy = `${Math.sin(angulo) * distancia - 18}px`;
+      const rot = `${Math.floor((Math.random() - 0.5) * 320)}deg`;
+      const color = COLORES_CHISPA[i % COLORES_CHISPA.length];
+
+      part.style.left = `${origenX}px`;
+      part.style.top = `${origenY}px`;
+      part.style.setProperty('--dx', dx);
+      part.style.setProperty('--dy', dy);
+      part.style.setProperty('--rot', rot);
+      part.style.color = color;
+
+      if (esEstrella) {
+        part.textContent = ESTRELLAS[i % ESTRELLAS.length];
+        part.style.fontSize = `${0.75 + Math.random() * 0.55}rem`;
+      } else {
+        part.style.backgroundColor = color;
+        part.style.width = `${6 + Math.random() * 6}px`;
+        part.style.height = `${4 + Math.random() * 5}px`;
+      }
+
+      seccionVinilos.appendChild(part);
+      part.addEventListener('animationend', () => part.remove(), { once: true });
+    }
+  }
+
+  notasBotones.forEach((nota) => {
+    nota.addEventListener('click', (e) => {
+      e.stopPropagation();
+      nota.classList.remove('nota-pulsada');
+      void nota.offsetWidth;
+      nota.classList.add('nota-pulsada');
+
+      const rect = nota.getBoundingClientRect();
+      const clientX = e.clientX || rect.left + rect.width / 2;
+      const clientY = e.clientY || rect.top + rect.height / 2;
+      lanzarConfetiYEstrellas(clientX, clientY);
+    });
+  });
+
+if (audioEl) {
+    audioEl.volume = 0.85;
+  }
+
+  discos.forEach((disco) => {
+    disco.addEventListener('click', () => {
+      const yaEstaGirando = disco.classList.contains('girando');
+      discos.forEach((d) => d.classList.remove('girando'));
+
+      if (!audioEl) return;
+
+      if (yaEstaGirando) {
+        audioEl.pause();
+        return;
+      }
+
+      const src = disco.dataset.audio;
+      if (!src) return;
+
+      audioEl.pause();
+      if (audioEl.getAttribute('src') !== src) {
+        audioEl.src = src;
+        audioEl.currentTime = 0;
+      }
+      audioEl.volume = 0.85;
+      disco.classList.add('girando');
+
+      const promesa = audioEl.play();
+      if (promesa && typeof promesa.catch === 'function') {
+        promesa.catch(() => {
+          disco.classList.remove('girando');
+        });
+      }
+    });
+  });
+
+  audioEl?.addEventListener('ended', () => {
+    discos.forEach((d) => d.classList.remove('girando'));
+  });
+
+  audioEl?.addEventListener('pause', () => {
+    if (audioEl.ended) return;
+    discos.forEach((d) => d.classList.remove('girando'));
+  });
+
+  audioEl?.addEventListener('error', () => {
+    discos.forEach((d) => d.classList.remove('girando'));
+  });
+</script>
+
+<style>
+  .section-vinilos {
+    position: relative;
+    background-color: var(--papel-crema, #FAF6F0);
+    padding: 5.5rem 1.5rem;
+    min-height: 72vh;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .notas-ambiente {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .nota-flotante {
+    position: absolute;
+    top: -8%;
+    background: transparent;
+    border: none;
+    padding: 0.35rem;
+    line-height: 1;
+    cursor: pointer;
+    pointer-events: auto;
+    opacity: 0;
+    user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    animation-name: lloverNota;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    transition: opacity 0.2s ease;
+  }
+
+  .nota-flotante:hover {
+    opacity: 0.55 !important;
+  }
+
+  .nota-flotante.nota-pulsada {
+    opacity: 0.85 !important;
+  }
+
+  @keyframes lloverNota {
+    0% {
+      top: -8%;
+      opacity: 0;
+      transform: translateX(0px) rotate(-8deg);
+    }
+    12% {
+      opacity: 0.2;
+    }
+    50% {
+      transform: translateX(14px) rotate(8deg);
+    }
+    88% {
+      opacity: 0.2;
+    }
+    100% {
+      top: 108%;
+      opacity: 0;
+      transform: translateX(-10px) rotate(-6deg);
+    }
+  }
+
+  .vinilos-contenido {
+    position: relative;
+    z-index: 2;
+  }
+
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  .section-kicker {
+    color: var(--salvia-gris);
+    letter-spacing: 0.2em;
+    font-size: 0.85rem;
+  }
+
+  .section-title {
+    font-size: clamp(2.8rem, 6vw, 4rem);
+    color: var(--vino);
+    margin: 0.4rem 0;
+  }
+
+  .section-desc {
+    font-size: 1.1rem;
+    color: var(--tinta);
+    margin-bottom: 3.5rem;
+  }
+
+  .vinyls-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2.5rem;
+  }
+
+  .vinyl-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 155px;
+  }
+
+  .vinyl-disc {
+    position: relative;
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+    border: none;
+    background: radial-gradient(circle at center, #1b1b1b 26%, #2c2c2c 27%, #171717 42%, #292929 58%, #151515 76%, #262626 100%);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.16);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+    touch-action: manipulation;
+  }
+
+  .vinyl-disc:hover {
+    transform: translateY(-4px) scale(1.03);
+  }
+
+  .vinyl-disc.girando {
+    animation: girarDisco 3.4s linear infinite;
+  }
+
+  @keyframes girarDisco {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .vinyl-label {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .vinyl-hole {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--papel-crema, #FAF6F0);
+  }
+
+  .vinyl-title {
+    margin: 1rem 0 0.25rem;
+    font-size: 1.35rem;
+    color: var(--vino);
+  }
+
+  .vinyl-artist {
+    margin: 0;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    color: var(--salvia-gris);
+  }
+
+  /* Estrellitas y confeti al picar una nota */
+  :global(.sparkle-estrella),
+  :global(.sparkle-confeti) {
+    position: absolute;
+    z-index: 4;
+    pointer-events: none;
+    user-select: none;
+    animation: volarChispa 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  :global(.sparkle-estrella) {
+    line-height: 1;
+  }
+
+  :global(.sparkle-confeti) {
+    border-radius: 2px;
+  }
+
+  @keyframes volarChispa {
+    0% {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(0.6) rotate(0deg);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1) rotate(var(--rot));
+    }
+  }
+</style>

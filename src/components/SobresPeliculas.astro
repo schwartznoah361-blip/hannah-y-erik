@@ -1,0 +1,641 @@
+---
+import { createHash } from 'node:crypto';
+import { SOBRES_PELICULAS, CONFIG } from '../data/contenido.js';
+
+function generarHashPin(pin) {
+  const limpio = String(pin || '').trim();
+  return limpio ? createHash('sha256').update(limpio).digest('hex') : '';
+}
+---
+
+<section id="sobres" class="section-sobres">
+  <div class="container">
+    <p class="sans-caps section-kicker">ESCENAS QUE ME RECUERDAN A TI</p>
+    <h2 class="script-font section-title">Diez Sobres de Cine & Amor</h2>
+    <p class="section-desc">Toca cada sobre para romper el sello, ver nuestra escena y leer tu nota.</p>
+
+    <div class="envelopes-grid">
+      {SOBRES_PELICULAS.map((sobre, idx) => {
+        const hashEsperado = generarHashPin(sobre.pin);
+        return (
+          <button
+            type="button"
+            class="envelope-card bloqueado"
+            data-id={sobre.id ?? idx + 1}
+            data-titulo={sobre.titulo}
+            data-pelicula={sobre.pelicula}
+            data-video={sobre.videoUrl}
+            data-nota={sobre.nota}
+            data-pin-hash={hashEsperado}
+            aria-label={`Abrir ${sobre.titulo}`}
+          >
+            <span class="pin-badge" data-pin-badge>🔒 PIN</span>
+            <div class="env-flap"></div>
+            <div class="env-letter-peek">
+              <span class="script-font">{sobre.titulo}</span>
+            </div>
+            <div class="env-body"></div>
+            <div class="wax-seal env-seal">{CONFIG.iniciales}</div>
+          </button>
+        );
+      })}
+    </div>
+  </div>
+
+  <!-- Cajita para pedir el PIN antes de abrir un sobre bloqueado -->
+  <div id="modal-pin" class="pin-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="pin-titulo">
+    <div class="pin-backdrop" data-cerrar-pin></div>
+    <div class="pin-box">
+      <button type="button" class="pin-close" data-cerrar-pin aria-label="Cerrar ventana de PIN">✕</button>
+      <p class="sans-caps pin-sobre-label" id="pin-sobre-label">SOBRE I</p>
+      <h3 class="script-font pin-titulo" id="pin-titulo">Ingresa el PIN de hoy</h3>
+      <p class="pin-texto">Pídele a {CONFIG.nombre2} el PIN de este día para abrir este sobre.</p>
+
+      <form id="form-pin" class="pin-form">
+        <input
+          type="tel"
+          inputmode="numeric"
+          pattern="[0-9]*"
+          autocomplete="one-time-code"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          id="input-pin"
+          class="pin-input"
+          placeholder="••••"
+          maxlength="16"
+          required
+        />
+        <p id="pin-error" class="pin-error" hidden>Ese PIN no coincide. Inténtalo de nuevo.</p>
+        <button type="submit" class="sans-caps pin-submit">ABRIR SOBRE</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal al abrir el sobre -->
+  <dialog id="modal-sobre" class="sobre-modal">
+    <div class="modal-paper">
+      <button type="button" id="cerrar-modal" class="close-btn" aria-label="Cerrar sobre">✕</button>
+      <div class="modal-grid">
+        <div class="video-frame">
+          <video id="modal-video" controls playsinline preload="metadata"></video>
+          <p id="modal-pelicula" class="sans-caps movie-label"></p>
+        </div>
+        <div class="note-frame">
+          <span id="modal-titulo" class="script-font note-heading"></span>
+          <div class="note-divider"></div>
+          <p id="modal-nota" class="note-text"></p>
+          <span class="script-font note-sign">Con amor, {CONFIG.nombre2}</span>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</section>
+
+<script>
+  const STORAGE_KEY = 'hannah_erik_sobres_desbloqueados_v1';
+  const cards = Array.from(document.querySelectorAll('.envelope-card'));
+  const modal = document.getElementById('modal-sobre');
+  const closeBtn = document.getElementById('cerrar-modal');
+  const videoEl = document.getElementById('modal-video');
+  const tituloEl = document.getElementById('modal-titulo');
+  const peliculaEl = document.getElementById('modal-pelicula');
+  const notaEl = document.getElementById('modal-nota');
+
+  const pinOverlay = document.getElementById('modal-pin');
+  const pinForm = document.getElementById('form-pin');
+  const pinInput = document.getElementById('input-pin');
+  const pinError = document.getElementById('pin-error');
+  const pinSobreLabel = document.getElementById('pin-sobre-label');
+  const cerrarPinBtns = Array.from(document.querySelectorAll('[data-cerrar-pin]'));
+
+  let cardPendiente = null;
+  const desbloqueadosMemoria = new Set();
+
+  async function sha256Hex(texto) {
+    if (window.crypto && window.crypto.subtle && typeof TextEncoder !== 'undefined') {
+      const data = new TextEncoder().encode(texto);
+      const hashBuffer = await window.crypto.subtle.digest('SHA-256', data);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map((b) => b.toString(16).padStart(2, '0')).join('');
+    }
+    return '';
+  }
+
+  function leerDesbloqueados() {
+    const ids = new Set(desbloqueadosMemoria);
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      if (Array.isArray(parsed)) {
+        parsed.forEach((item) => ids.add(String(item)));
+      }
+    } catch {
+      // Si localStorage está bloqueado en el teléfono, sigue funcionando en memoria
+    }
+    return ids;
+  }
+
+  function guardarDesbloqueado(id) {
+    const key = String(id);
+    desbloqueadosMemoria.add(key);
+    try {
+      const actuales = leerDesbloqueados();
+      actuales.add(key);
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(actuales)));
+    } catch {
+      // Ignorar si el almacenamiento está restringido
+    }
+  }
+
+  function marcarDesbloqueado(card) {
+    card.classList.remove('bloqueado');
+    card.classList.add('desbloqueado');
+    const badge = card.querySelector('[data-pin-badge]');
+    if (badge) badge.textContent = '✓ Libre';
+  }
+
+  function abrirModalSobre(card) {
+    card.classList.add('is-open');
+
+    if (tituloEl) tituloEl.textContent = card.dataset.titulo || '';
+    if (peliculaEl) peliculaEl.textContent = card.dataset.pelicula || '';
+    if (notaEl) notaEl.textContent = card.dataset.nota || '';
+    if (videoEl) {
+      if (card.dataset.video) {
+        videoEl.src = card.dataset.video;
+      } else {
+        videoEl.removeAttribute('src');
+      }
+    }
+
+    setTimeout(() => {
+      if (modal && typeof modal.showModal === 'function') {
+        modal.showModal();
+      }
+      if (videoEl && card.dataset.video && typeof videoEl.play === 'function') {
+        videoEl.play().catch(() => {});
+      }
+    }, 380);
+  }
+
+  function abrirModalPin(card) {
+    if (!pinOverlay || !pinInput) return;
+    cardPendiente = card;
+    if (pinSobreLabel) pinSobreLabel.textContent = card.dataset.titulo || 'SOBRE';
+    if (pinError) pinError.hidden = true;
+    pinInput.value = '';
+    pinOverlay.hidden = false;
+    setTimeout(() => {
+      pinInput.focus();
+      pinInput.scrollIntoView?.({ block: 'center', behavior: 'smooth' });
+    }, 80);
+  }
+
+  function cerrarModalPin() {
+    if (!pinOverlay) return;
+    pinOverlay.hidden = true;
+    cardPendiente = null;
+    if (pinError) pinError.hidden = true;
+  }
+
+  function cerrarSobre() {
+    if (videoEl && typeof videoEl.pause === 'function') {
+      videoEl.pause();
+      videoEl.removeAttribute('src');
+    }
+    if (modal && typeof modal.close === 'function' && modal.open) {
+      modal.close();
+    }
+    cards.forEach((c) => c.classList.remove('is-open'));
+  }
+
+  const desbloqueadosIniciales = leerDesbloqueados();
+
+  cards.forEach((card) => {
+    const id = card.dataset.id || '';
+    const hashEsperado = (card.dataset.pinHash || '').trim().toLowerCase();
+    const yaDesbloqueado = !hashEsperado || desbloqueadosIniciales.has(String(id));
+
+    if (yaDesbloqueado) {
+      marcarDesbloqueado(card);
+    }
+
+    card.addEventListener('click', () => {
+      if (card.classList.contains('bloqueado')) {
+        abrirModalPin(card);
+      } else {
+        abrirModalSobre(card);
+      }
+    });
+  });
+
+  pinInput?.addEventListener('input', () => {
+    if (pinInput) {
+      pinInput.value = pinInput.value.replace(/[^0-9]/g, '');
+    }
+    if (pinError && !pinError.hidden) {
+      pinError.hidden = true;
+    }
+  });
+
+  pinForm?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!cardPendiente || !pinInput) return;
+
+    const hashEsperado = (cardPendiente.dataset.pinHash || '').trim().toLowerCase();
+    const pinIngresado = pinInput.value.trim();
+    const hashIngresado = await sha256Hex(pinIngresado);
+
+    if (hashIngresado && hashIngresado === hashEsperado) {
+      const sobreDesbloqueado = cardPendiente;
+      if (sobreDesbloqueado.dataset.id) {
+        guardarDesbloqueado(sobreDesbloqueado.dataset.id);
+      }
+      marcarDesbloqueado(sobreDesbloqueado);
+      cerrarModalPin();
+      abrirModalSobre(sobreDesbloqueado);
+    } else if (pinError) {
+      pinError.hidden = false;
+      pinInput.focus();
+      pinInput.select();
+    }
+  });
+
+  cerrarPinBtns.forEach((btn) => btn.addEventListener('click', cerrarModalPin));
+  closeBtn?.addEventListener('click', cerrarSobre);
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) cerrarSobre();
+  });
+  modal?.addEventListener('cancel', (e) => {
+    e.preventDefault();
+    cerrarSobre();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && pinOverlay && !pinOverlay.hidden) {
+      cerrarModalPin();
+    }
+  });
+</script>
+
+<style>
+  .section-sobres {
+  position: relative;
+  background-color: #7E7458;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(56, 34, 28, 0.44) 0%,
+      rgba(92, 82, 58, 0.36) 52%,
+      rgba(52, 32, 26, 0.48) 100%
+    ),
+    url('/assets/fondo-campestre.png');
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  color: var(--papel-crema);
+  padding: 5.5rem 1.5rem;
+  text-align: center;
+}
+
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  .section-kicker {
+    color: var(--rosa-empolvado);
+  }
+
+  .section-title {
+    font-size: clamp(2.8rem, 6vw, 4rem);
+    color: var(--dorado);
+    margin: 0.4rem 0;
+  }
+
+  .section-desc {
+    font-size: 1.15rem;
+    color: var(--papel-oscuro);
+    margin-bottom: 3.5rem;
+  }
+
+  .envelopes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 2rem 1.5rem;
+  }
+
+  .envelope-card {
+    position: relative;
+    height: 135px;
+    background: var(--papel-oscuro);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    perspective: 800px;
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.35);
+    transition: transform 0.3s ease;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .envelope-card:hover {
+    transform: translateY(-6px);
+  }
+
+  .pin-badge {
+    position: absolute;
+    top: -10px;
+    right: -6px;
+    z-index: 5;
+    background: #FFFDF9;
+    color: var(--vino);
+    border: 1px solid var(--dorado);
+    border-radius: 999px;
+    padding: 0.2rem 0.55rem;
+    font-size: 0.72rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  }
+
+  .envelope-card.desbloqueado .pin-badge {
+    background: var(--papel-crema);
+    color: var(--teal-profundo);
+  }
+
+  .env-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 75px;
+    background: #dfd3be;
+    clip-path: polygon(0 0, 50% 100%, 100% 0);
+    transform-origin: top;
+    transition: transform 0.45s ease;
+    z-index: 3;
+  }
+
+  .envelope-card.is-open .env-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+  }
+
+  .env-letter-peek {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    top: 14px;
+    height: 90px;
+    background: #fffdf9;
+    border: 1px solid var(--dorado);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 10px;
+    color: var(--vino);
+    font-size: 1.45rem;
+    transition: transform 0.45s ease;
+    z-index: 2;
+  }
+
+  .envelope-card.is-open .env-letter-peek {
+    transform: translateY(-28px);
+  }
+
+  .env-body {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, var(--papel-crema), #e5d8c1);
+    clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
+    border-radius: 6px;
+    z-index: 3;
+  }
+
+  .env-seal {
+    width: 44px;
+    height: 44px;
+    font-size: 1.05rem;
+    position: absolute;
+    top: 52%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 4;
+    transition: opacity 0.3s ease;
+  }
+
+  .envelope-card.is-open .env-seal {
+    opacity: 0;
+  }
+
+  /* Cajita del PIN */
+  .pin-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 2.25rem 1rem 1.5rem;
+    overflow-y: auto;
+  }
+
+  .pin-overlay[hidden] {
+    display: none;
+  }
+
+  .pin-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 10, 10, 0.75);
+    backdrop-filter: blur(3px);
+  }
+
+  .pin-box {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 360px;
+    background: var(--papel-crema);
+    color: var(--tinta);
+    border: 2px solid var(--dorado);
+    border-radius: 14px;
+    padding: 1.65rem 1.35rem;
+    text-align: center;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+  }
+
+  .pin-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    background: var(--vino);
+    color: #fff;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 0.95rem;
+    touch-action: manipulation;
+  }
+
+  .pin-sobre-label {
+    color: var(--azul-pizarra);
+    margin-bottom: 0.25rem;
+  }
+
+  .pin-titulo {
+    font-size: 2.1rem;
+    color: var(--vino);
+    line-height: 1;
+    margin: 0 0 0.5rem;
+  }
+
+  .pin-texto {
+    font-size: 0.95rem;
+    margin: 0 0 1rem;
+  }
+
+  .pin-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .pin-input {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.7rem 0.85rem;
+    font-size: 1.25rem;
+    text-align: center;
+    letter-spacing: 0.35em;
+    border-radius: 8px;
+    border: 1px solid var(--dorado);
+    background: #fffdf9;
+    color: var(--tinta);
+  }
+
+  .pin-error {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--vino);
+  }
+
+  .pin-submit {
+    min-height: 48px;
+    padding: 0.8rem 1rem;
+    border: none;
+    border-radius: 8px;
+    background: var(--vino);
+    color: var(--papel-crema);
+    cursor: pointer;
+    letter-spacing: 0.16em;
+    touch-action: manipulation;
+  }
+
+  /* Modal del sobre */
+  .sobre-modal {
+    margin: auto;
+    border: none;
+    border-radius: 16px;
+    padding: 0;
+    max-width: 820px;
+    width: 92vw;
+    max-height: 90dvh;
+    overflow-y: auto;
+    background: transparent;
+  }
+
+  .sobre-modal::backdrop {
+    background: rgba(15, 10, 10, 0.78);
+    backdrop-filter: blur(4px);
+  }
+
+  .modal-paper {
+    background: var(--papel-crema);
+    color: var(--tinta);
+    padding: 2rem;
+    border-radius: 16px;
+    border: 2px solid var(--dorado);
+    position: relative;
+  }
+
+  .close-btn {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    background: var(--vino);
+    color: #fff;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1rem;
+    touch-action: manipulation;
+  }
+
+  .modal-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 1.75rem;
+    align-items: center;
+  }
+
+  @media (max-width: 700px) {
+    .modal-grid {
+      grid-template-columns: 1fr;
+    }
+    .modal-paper {
+      padding: 1.4rem 1.1rem;
+    }
+  }
+
+  .video-frame video {
+    width: 100%;
+    border-radius: 10px;
+    background: #111;
+    border: 3px solid #fff;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  }
+
+  .movie-label {
+    margin-top: 0.6rem;
+    color: var(--teal-profundo);
+    text-align: center;
+  }
+
+  .note-frame {
+    background: #fffdf9;
+    padding: 1.75rem;
+    border-radius: 10px;
+    border: 1px dashed var(--salvia-gris);
+    text-align: left;
+  }
+
+  .note-heading {
+    font-size: 2.2rem;
+    color: var(--vino);
+    display: block;
+  }
+
+  .note-divider {
+    height: 1px;
+    width: 60px;
+    background: var(--dorado);
+    margin: 0.6rem 0 1rem;
+  }
+
+  .note-text {
+    font-size: 1.2rem;
+    line-height: 1.65;
+    margin-bottom: 1.25rem;
+  }
+
+  .note-sign {
+    font-size: 1.7rem;
+    color: var(--teal-profundo);
+    display: block;
+    text-align: right;
+  }
+</style>

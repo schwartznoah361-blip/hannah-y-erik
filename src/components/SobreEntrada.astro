@@ -1,0 +1,309 @@
+---
+import { CONFIG } from '../data/contenido.js';
+---
+
+<div id="sobre-entrada" class="sobre-intro-overlay" aria-label="Sobre de entrada">
+  <div class="sobre-intro-bg"></div>
+
+  <div class="sobre-intro-stage">
+    <p class="sans-caps intro-eyebrow">UNA CARTA PARA {CONFIG.nombre1.toUpperCase()} & {CONFIG.nombre2.toUpperCase()}</p>
+
+    <div id="sobre-interactivo" class="sobre-3d-box" role="button" tabindex="0" aria-label="Abrir el sobre tocando el sello">
+      <!-- Solapa superior que se abre -->
+      <div class="solapa-superior"></div>
+
+      <!-- Cuerpo del sobre cerrado -->
+      <div class="cuerpo-sobre">
+        <img
+          src="/assets/sobre-cerrado.png"
+          alt="Sobre cerrado con relieve floral y sello de lacre"
+          class="sobre-cerrado-img"
+          onerror="this.style.display='none'"
+        />
+        <div class="respaldo-sobre-css" aria-hidden="true"></div>
+      </div>
+
+      <!-- Zona interactiva del sello (centro de la imagen) -->
+      <button type="button" id="btn-sello-abrir" class="sello-hotspot" aria-label="Romper sello y abrir sobre">
+        <span class="sello-anillo"></span>
+        <span class="sans-caps sello-pista">ABRIR</span>
+      </button>
+    </div>
+
+    <p class="script-font intro-hint">Toca el sello para abrir</p>
+  </div>
+</div>
+
+<button type="button" id="btn-cerrar-sobre" class="btn-reabrir sans-caps" title="Ver sobre cerrado de nuevo">
+  ✉ Sobre
+</button>
+
+<script>
+  const overlay = document.getElementById('sobre-entrada');
+  const sobreBox = document.getElementById('sobre-interactivo');
+  const btnSello = document.getElementById('btn-sello-abrir');
+  const btnReabrir = document.getElementById('btn-cerrar-sobre');
+
+  function abrirSobre() {
+    if (!overlay || !sobreBox) return;
+    sobreBox.classList.add('abriendo');
+
+    setTimeout(() => {
+      overlay.classList.add('oculto');
+      if (btnReabrir) btnReabrir.classList.add('visible');
+    }, 650);
+
+    setTimeout(() => {
+      overlay.style.display = 'none';
+    }, 1250);
+  }
+
+  function mostrarSobreDeNuevo() {
+    if (!overlay || !sobreBox) return;
+    overlay.style.display = 'flex';
+    requestAnimationFrame(() => {
+      overlay.classList.remove('oculto');
+      sobreBox.classList.remove('abriendo');
+    });
+    if (btnReabrir) btnReabrir.classList.remove('visible');
+  }
+
+  btnSello?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    abrirSobre();
+  });
+
+  sobreBox?.addEventListener('click', abrirSobre);
+  sobreBox?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      abrirSobre();
+    }
+  });
+
+  btnReabrir?.addEventListener('click', mostrarSobreDeNuevo);
+</script>
+
+<style>
+  .sobre-intro-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+  }
+
+  .sobre-intro-overlay.oculto {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  /* Fondo con textura de papel y acentos sutiles de la paleta */
+  .sobre-intro-bg {
+    position: absolute;
+    inset: 0;
+    background-color: #EFE8DA;
+    background-image:
+      radial-gradient(circle at 18% 20%, rgba(109, 22, 21, 0.08), transparent 45%),
+      radial-gradient(circle at 82% 78%, rgba(4, 71, 75, 0.09), transparent 45%),
+      radial-gradient(circle at 50% 50%, rgba(218, 152, 50, 0.08), transparent 60%),
+      repeating-linear-gradient(
+        0deg,
+        rgba(43, 36, 32, 0.018) 0px,
+        rgba(43, 36, 32, 0.018) 1px,
+        transparent 1px,
+        transparent 4px
+      );
+  }
+
+  .sobre-intro-stage {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    max-width: 100%;
+  }
+
+  .intro-eyebrow {
+    color: var(--azul-pizarra);
+    font-size: 0.68rem;
+    letter-spacing: 0.24em;
+    text-align: center;
+  }
+
+  .sobre-3d-box {
+    position: relative;
+    width: 340px;
+    max-width: 86vw;
+    aspect-ratio: 9 / 16;
+    max-height: 74vh;
+    border-radius: 10px;
+    box-shadow:
+      0 24px 50px rgba(43, 36, 32, 0.28),
+      0 4px 12px rgba(43, 36, 32, 0.14);
+    overflow: hidden;
+    cursor: pointer;
+    background: #EAE2D3;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+  }
+
+  .sobre-3d-box:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow:
+      0 30px 60px rgba(43, 36, 32, 0.34),
+      0 6px 16px rgba(43, 36, 32, 0.18);
+  }
+
+  .cuerpo-sobre {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .sobre-cerrado-img {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .respaldo-sobre-css {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(160deg, #F3ECE0, #E3D8C5);
+  }
+
+  /* Solapa superior animada al abrir */
+  .solapa-superior {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 52%;
+    z-index: 3;
+    transform-origin: top center;
+    background: linear-gradient(180deg, rgba(255, 253, 249, 0.28), rgba(109, 22, 21, 0.08));
+    clip-path: polygon(0 0, 100% 0, 50% 96%);
+    pointer-events: none;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+  }
+
+  .sobre-3d-box.abriendo .solapa-superior {
+    transform: rotateX(155deg);
+    opacity: 0;
+  }
+
+  .sobre-3d-box.abriendo {
+    transform: scale(1.06) translateY(-18px);
+    opacity: 0;
+    transition: transform 0.65s ease, opacity 0.6s ease;
+  }
+
+  /* Botón invisible/delicado sobre el sello de lacre central */
+  .sello-hotspot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+  }
+
+  .sello-anillo {
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    border: 1.5px dashed rgba(218, 152, 50, 0.75);
+    box-shadow: 0 0 0 0 rgba(218, 152, 50, 0.45);
+    animation: pulso-sello 2.2s infinite;
+  }
+
+  @keyframes pulso-sello {
+    0% {
+      box-shadow: 0 0 0 0 rgba(218, 152, 50, 0.5);
+    }
+    70% {
+      box-shadow: 0 0 0 14px rgba(218, 152, 50, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(218, 152, 50, 0);
+    }
+  }
+
+  .sello-pista {
+    position: relative;
+    z-index: 2;
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    color: #FFF8EA;
+    background: rgba(109, 22, 21, 0.72);
+    padding: 0.22rem 0.5rem;
+    border-radius: 999px;
+    opacity: 0.92;
+    transition: transform 0.25s ease, background 0.25s ease;
+  }
+
+  .sello-hotspot:hover .sello-pista,
+  .sobre-3d-box:hover .sello-pista {
+    transform: scale(1.08);
+    background: rgba(109, 22, 21, 0.92);
+  }
+
+  .sobre-3d-box.abriendo .sello-hotspot {
+    transform: translate(-50%, -50%) scale(1.35);
+    opacity: 0;
+    transition: transform 0.35s ease, opacity 0.35s ease;
+  }
+
+  .intro-hint {
+    color: var(--vino);
+    font-size: 1.75rem;
+    text-align: center;
+  }
+
+  .btn-reabrir {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    z-index: 40;
+    display: none;
+    align-items: center;
+    gap: 0.35rem;
+    background: rgba(255, 253, 249, 0.94);
+    color: var(--vino);
+    border: 1px solid rgba(218, 152, 50, 0.7);
+    border-radius: 999px;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.58rem;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(43, 36, 32, 0.14);
+    transition: transform 0.2s ease;
+  }
+
+  .btn-reabrir.visible {
+    display: inline-flex;
+  }
+
+  .btn-reabrir:hover {
+    transform: translateY(-2px);
+  }
+</style>

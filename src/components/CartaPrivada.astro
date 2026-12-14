@@ -1,0 +1,413 @@
+---
+---
+
+<section id="carta-privada" class="section-carta">
+  <div class="container">
+    <!-- Bloqueo por PIN con candado visible arriba -->
+    <div id="carta-bloqueo" class="carta-lock-card">
+      <div class="lock-candado-arriba" aria-hidden="true">🔒</div>
+      <p class="sans-caps lock-kicker">PRIVADA · PROTEGIDA CON PIN</p>
+      <h2 class="script-font lock-title">Para User de Hannah</h2>
+      <p class="lock-desc">
+        Este rincón tiene candado y PIN. Escribe nuestro PIN secreto para abrir la carta.
+      </p>
+
+      <form id="carta-pin-form" class="pin-form" autocomplete="off">
+        <input
+          type="password"
+          id="carta-pin-input"
+          class="pin-input"
+          inputmode="numeric"
+          maxlength="12"
+          placeholder="••••"
+          aria-label="Ingresa el PIN de la carta privada"
+          required
+        />
+        <button type="submit" id="carta-abrir-btn" class="sans-caps pin-btn">
+          🔒 ABRIR CARTA
+        </button>
+      </form>
+
+      <p id="carta-pin-error" class="pin-error" role="alert" aria-live="polite"></p>
+    </div>
+
+    <!-- Carta desbloqueada -->
+    <article id="carta-contenido" class="carta-papel" hidden>
+      <div class="carta-encabezado">
+        <p class="sans-caps carta-kicker">🔒 CARTA PRIVADA · CON PIN</p>
+        <h1 class="script-font carta-titulo">Para User de Hannah</h1>
+        <span class="carta-adorno"></span>
+      </div>
+
+      <div id="carta-cuerpo-seguro" class="carta-cuerpo"></div>
+
+      <div class="carta-pie">
+        <p class="script-font carta-firma">Mau</p>
+        <button type="button" id="carta-bloquear-btn" class="sans-caps btn-bloquear">
+          🔒 VOLVER A BLOQUEAR
+        </button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<script>
+  const PIN_CORRECTO = '1412';
+  const STORAGE_DESBLOQUEO = 'hannah_erik_carta_abierta_ok';
+  const MAX_INTENTOS = 5;
+  const COOLDOWN_MS = 30000;
+
+  const PARRAFOS_CARTA = [
+    "No sé muy bien por dónde empezar, porque creo que hay muchas cosas que quisiera decirte y que, probablemente, no siempre encuentro la manera correcta de expresar. A veces me cuesta poner en palabras lo que siento, no porque no tenga nada que decir, sino porque hay personas que llegan a tu vida de una forma tan inesperada y empiezan a ocupar un lugar tan bonito que uno no sabe exactamente cómo explicarles lo mucho que significan. Y creo que eso me está pasando contigo.",
+    "Primero, quiero darte las gracias. Por escribir conmigo, por tu tiempo, por tu disposición, por cada conversación y por cada pequeña cosa que hemos ido compartiendo durante estas dos semanas en las que hemos tenido la oportunidad de conocernos un poquito más. Puede parecer poco tiempo cuando uno lo mira desde afuera, pero para mí ha sido suficiente para darme cuenta de que eres alguien a quien quiero muchísimo en este espacio que estamos construyendo. Hacía años que no encontraba a alguien con quien pudiera escribir de esta manera, con tanta libertad, con tantas ganas y, sobre todo, con esa sensación de que siempre hay algo más que podemos crear juntos. No sabes cuánto había extrañado sentirme así. Me has devuelto unas ganas de escribir que creí que ya no iba a encontrar con tanta facilidad, y eso es algo que no pienso dar por sentado.",
+    "Hay algo en tu manera de ser que me inspira muchísimo. No hablo solamente de cómo escribes, de las ideas que tienes o de la forma en la que llevas a Hannah, sino también de tu personalidad, de tus gustos, de tu manera de expresarte y de esa esencia tuya que he podido ir descubriendo poco a poco. Me gusta encontrarme con alguien con quien puedo compartir tantas cosas, descubrir otras tantas y sorprenderme con las coincidencias que tenemos. A veces pienso que no es casualidad que seamos ambos Acuario, aunque tú tengas ese lado Hufflepuff que seguramente compensa bastante mi naturaleza Slytherin. Y me hace gracia pensar en todas esas pequeñas coincidencias, en nuestros gustos compartidos y en las conversaciones que terminan llevándonos de un tema a otro. Son detalles que quizá parecen insignificantes, pero que para mí hacen que conocerte sea todavía más especial.",
+    "También quiero decirte algo que considero importante, y es que no quiero que tengas miedo de mí. No quiero que sientas que debes medir cada palabra, cada decisión o cada cosa que haces por temor a cómo pueda reaccionar. Sé que has pasado por situaciones que no han sido precisamente bonitas, que vienes de una experiencia que te hizo daño y de la que recién has podido salir, y no pretendo ignorar todo lo que eso puede significar para ti. No conozco cada rincón de lo que has vivido, pero sí sé que nadie debería tener que acostumbrarse a recibir cariño acompañado de miedo, incertidumbre o angustia. Mucho menos en un espacio que debería ser de disfrute, creatividad y compañía. No quiero convertirme en otra persona de la que tengas que protegerte, ni quiero que nuestra experiencia termine siendo algo que te haga sentir que tienes que caminar con cuidado.",
+    "Y precisamente por eso quiero hablarte también de ayer. Sé que estuve un poco cortante, que quizá mis respuestas fueron más secas de lo habitual y que no tuve la misma disposición de siempre. No fue porque hayas hecho algo malo, ni porque haya dejado de disfrutar de tu compañía o de valorar lo que tenemos. La verdad es que estaba asustado. Me encontré lidiando con una inseguridad que no supe gestionar demasiado bien y terminé dejando que se notara en mi manera de hablarte. Me dolió pensar en la posibilidad de que algún día pudieras marcharte, de que alguien de tu pasado regresara y que, por alguna razón, terminaras eligiendo volver a un lugar del que tanto te costó salir. Sé que me has asegurado que eso no va a pasar, y quiero confiar en lo que me dices. No quiero poner en duda tu palabra ni hacerte sentir que tienes que demostrarme constantemente que vas a quedarte.",
+    "Supongo que, a veces, cuando uno encuentra algo que le hace bien después de tanto tiempo, aparece también el miedo de perderlo. Y ayer me ganó un poco ese miedo. Pero quiero aprender a manejarlo sin que termine afectándote, porque no sería justo que tuvieras que hacerte responsable de inseguridades que me corresponde trabajar a mí. No quiero que sientas que tienes que quedarte por temor a lastimarme, ni que nuestra complicidad se convierta en una obligación. Quiero que estés aquí porque te nace, porque disfrutas de esto tanto como yo y porque encuentras en nuestra compañía un lugar al que te gusta regresar.",
+    "Quiero que sepas que valoro muchísimo tu presencia. Que no eres simplemente alguien con quien comparto un personaje o con quien desarrollo una historia. Detrás de Hannah hay una persona a la que he empezado a apreciar genuinamente, alguien cuya personalidad me interesa conocer, con quien me gusta conversar y a quien quiero seguir descubriendo más allá de las circunstancias que nos hicieron coincidir. Me interesa la persona que eres, tus ocurrencias, tus gustos, tus pequeñas manías, tus opiniones y hasta esas cosas que todavía no hemos tenido oportunidad de contarnos. Me gusta que podamos encontrar puntos en común, pero también me gusta pensar que todavía nos quedan muchísimas cosas por descubrir el uno del otro.",
+    "Y si hay algo que quisiera que nunca olvidaras es que no tienes que ganarte mi cariño siendo perfecta, estando siempre disponible o respondiendo de determinada manera. No tienes que tener un buen día todo el tiempo, ni sentirte obligada a mantener una conversación cuando no tienes energía, ni pensar que un silencio va a cambiar lo que pienso de ti. Quiero que puedas ser tú misma, con tus días buenos y malos, con tus momentos de entusiasmo y también con aquellos en los que simplemente no tengas ganas de nada. No quiero que sientas que tienes que ofrecerme algo constantemente para que siga apreciándote. Ya hay muchas cosas de ti que valoro sin necesidad de pedirte absolutamente nada.",
+    "No sé qué tanto tiempo nos tenga reservado esta coincidencia, tampoco pretendo adelantarme a cosas que todavía no han sucedido. Lo único que sé es que, mientras me permitas estar aquí, voy a quererte, a apreciarte y a disfrutar de todo lo que podamos compartir. Te voy a querer durante todo el tiempo que me permitas hacerlo, sin convertir ese cariño en una deuda, sin pedirte que me prometas eternidades y sin hacerte sentir que tienes que corresponderme de una manera determinada. Me basta con que podamos seguir construyendo algo bonito, con que podamos reírnos, escribir, compartir nuestras ideas y crear historias de las que ambos nos sintamos orgullosos.",
+    "Gracias por estas dos semanas. Gracias por hacerme sentir que todavía puedo emocionarme tanto con escribir junto a alguien, por inspirarme de esa manera y por recordarme que detrás de cada personaje también puede haber una conexión humana muy bonita. Espero que sepas que tienes en mí a alguien que quiere verte disfrutar de esto, que quiere acompañarte y que jamás quisiera que sintieras que debes tener miedo de ser tú misma conmigo.",
+    "Y perdóname si ayer no supe demostrarte todo esto. A veces mi manera de protegerme termina siendo guardar distancia, cuando en realidad lo que quisiera es acercarme y decirte que tengo miedo, que me importas y que no quisiera perder algo que apenas está empezando a volverse tan especial para mí. Estoy aprendiendo también a no dejar que mis temores hablen más fuerte que el cariño que siento.",
+    "Te quiero muchísimo. Y espero que, cuando pienses en mí y en este pequeño universo que estamos creando entre Hannah y mi personaje, puedas hacerlo con tranquilidad, sabiendo que aquí no tienes que defenderte de nada. Que quiero que te sientas cómoda, querida, valorada y, sobre todo, libre de ser tú.",
+    "Me alegra muchísimo haberte encontrado. Y si algo tengo claro es que no quiero que estas dos semanas sean solamente un recuerdo bonito, sino el comienzo de muchas otras historias, conversaciones, risas y momentos que todavía nos quedan por compartir.",
+    "Con muchísimo cariño, siempre."
+  ];
+
+  const bloqueoEl = document.getElementById('carta-bloqueo');
+  const contenidoEl = document.getElementById('carta-contenido');
+  const cuerpoSeguroEl = document.getElementById('carta-cuerpo-seguro');
+  const formEl = document.getElementById('carta-pin-form');
+  const inputEl = document.getElementById('carta-pin-input');
+  const btnAbrir = document.getElementById('carta-abrir-btn');
+  const errorEl = document.getElementById('carta-pin-error');
+  const btnBloquear = document.getElementById('carta-bloquear-btn');
+
+  let intentosFallidos = 0;
+  let bloqueadoHasta = 0;
+
+  function renderizarParrafos(parrafos) {
+    if (!cuerpoSeguroEl) return;
+    cuerpoSeguroEl.innerHTML = '';
+    parrafos.forEach((texto) => {
+      const p = document.createElement('p');
+      p.textContent = texto;
+      cuerpoSeguroEl.appendChild(p);
+    });
+  }
+
+  function mostrarCarta() {
+    renderizarParrafos(PARRAFOS_CARTA);
+    if (bloqueoEl) bloqueoEl.hidden = true;
+    if (contenidoEl) contenidoEl.hidden = false;
+    if (errorEl) errorEl.textContent = '';
+  }
+
+  function mostrarBloqueo(borrarGuardado = true) {
+    if (borrarGuardado) {
+      try { localStorage.removeItem(STORAGE_DESBLOQUEO); } catch (_) {}
+    }
+    if (cuerpoSeguroEl) cuerpoSeguroEl.innerHTML = '';
+    if (contenidoEl) contenidoEl.hidden = true;
+    if (bloqueoEl) bloqueoEl.hidden = false;
+    if (inputEl instanceof HTMLInputElement) {
+      inputEl.value = '';
+    }
+  }
+
+  try {
+    if (localStorage.getItem(STORAGE_DESBLOQUEO) === '1') {
+      mostrarCarta();
+    } else {
+      mostrarBloqueo(false);
+    }
+  } catch (_) {
+    mostrarBloqueo(false);
+  }
+
+  formEl?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!(inputEl instanceof HTMLInputElement)) return;
+
+    const ahora = Date.now();
+    if (ahora < bloqueadoHasta) {
+      const segs = Math.ceil((bloqueadoHasta - ahora) / 1000);
+      if (errorEl) {
+        errorEl.textContent = `Demasiados intentos. Espera ${segs}s para volver a intentar.`;
+      }
+      return;
+    }
+
+    const ingresado = inputEl.value.trim();
+    if (!ingresado) return;
+
+    if (btnAbrir instanceof HTMLButtonElement) btnAbrir.disabled = true;
+
+    try {
+      if (ingresado === PIN_CORRECTO) {
+        intentosFallidos = 0;
+        bloqueadoHasta = 0;
+        try { localStorage.setItem(STORAGE_DESBLOQUEO, '1'); } catch (_) {}
+        mostrarCarta();
+      } else {
+        intentosFallidos += 1;
+        inputEl.value = '';
+        inputEl.focus();
+
+        if (intentosFallidos >= MAX_INTENTOS) {
+          bloqueadoHasta = Date.now() + COOLDOWN_MS;
+          intentosFallidos = 0;
+          if (errorEl) {
+            errorEl.textContent = 'PIN incorrecto varias veces. Espera 30 segundos para intentarlo de nuevo.';
+          }
+        } else if (errorEl) {
+          errorEl.textContent = `PIN incorrecto (${intentosFallidos}/${MAX_INTENTOS}). Inténtalo de nuevo.`;
+        }
+      }
+    } finally {
+      if (btnAbrir instanceof HTMLButtonElement) btnAbrir.disabled = false;
+    }
+  });
+
+  btnBloquear?.addEventListener('click', () => {
+    mostrarBloqueo(true);
+    if (inputEl instanceof HTMLInputElement) inputEl.focus();
+  });
+</script>
+
+<style>
+  .section-carta,
+  .section-carta *,
+  .section-carta *::before,
+  .section-carta *::after {
+    box-sizing: border-box;
+  }
+
+  .section-carta {
+    background-color: var(--papel-crema, #FAF6F0);
+    min-height: 82dvh;
+    padding: 4rem 1.25rem 5.5rem;
+    display: flex;
+    align-items: center;
+    overflow-x: hidden;
+  }
+
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* --- Tarjeta de bloqueo --- */
+  .carta-lock-card {
+    max-width: 440px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 2.5rem 1.75rem;
+    text-align: center;
+    background: #FFFDF9;
+    border: 1px solid rgba(109, 22, 21, 0.18);
+    border-radius: 14px;
+    box-shadow: 0 18px 38px rgba(109, 22, 21, 0.08);
+  }
+
+  .lock-candado-arriba {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 0.85rem;
+    border-radius: 50%;
+    background: rgba(109, 22, 21, 0.08);
+    border: 1px solid rgba(218, 152, 50, 0.45);
+    font-size: 1.75rem;
+  }
+
+  .lock-kicker {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    color: var(--salvia-gris, #739899);
+    margin: 0 0 0.5rem;
+  }
+
+  .lock-title {
+    font-size: clamp(2.1rem, 7vw, 3.1rem);
+    color: var(--vino, #6D1615);
+    margin: 0 0 0.75rem;
+    line-height: 1.12;
+  }
+
+  .lock-desc {
+    font-size: 1rem;
+    color: var(--tinta, #3B2F2F);
+    margin: 0 0 1.6rem;
+    line-height: 1.5;
+  }
+
+  .pin-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    width: 100%;
+    max-width: 260px;
+    margin: 0 auto;
+  }
+
+  .pin-input {
+    width: 100%;
+    text-align: center;
+    font-size: 1.2rem;
+    letter-spacing: 0.32em;
+    padding: 0.75rem 0.9rem;
+    border-radius: 8px;
+    border: 1px solid rgba(109, 22, 21, 0.3);
+    background: var(--papel-crema, #FAF6F0);
+    color: var(--vino, #6D1615);
+  }
+
+  .pin-input:focus {
+    outline: 2px solid var(--dorado, #DA9832);
+    outline-offset: 1px;
+  }
+
+  .pin-btn {
+    width: 100%;
+    padding: 0.82rem 1.1rem;
+    border: none;
+    border-radius: 8px;
+    background: var(--vino, #6D1615);
+    color: #FAF6F0;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    transition: transform 0.18s ease, opacity 0.18s ease;
+  }
+
+  .pin-btn:hover:not(:disabled) {
+    opacity: 0.92;
+    transform: translateY(-1px);
+  }
+
+  .pin-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .pin-error {
+    min-height: 1.25rem;
+    margin: 0.85rem 0 0;
+    font-size: 0.88rem;
+    line-height: 1.4;
+    color: #A62626;
+  }
+
+  /* --- Carta abierta --- */
+  .carta-papel {
+    width: 100%;
+    background: #FFFDF9;
+    border: 1px solid rgba(218, 152, 50, 0.35);
+    border-radius: 14px;
+    padding: clamp(1.65rem, 5vw, 3.6rem);
+    box-shadow: 0 20px 44px rgba(109, 22, 21, 0.09);
+  }
+
+  .carta-encabezado {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .carta-kicker {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    color: var(--salvia-gris, #739899);
+    margin: 0 0 0.45rem;
+  }
+
+  .carta-titulo {
+    font-size: clamp(2.3rem, 7.5vw, 3.8rem);
+    color: var(--vino, #6D1615);
+    margin: 0;
+    line-height: 1.12;
+  }
+
+  .carta-adorno {
+    display: block;
+    width: 64px;
+    height: 1px;
+    background: var(--dorado, #DA9832);
+    margin: 1rem auto 0;
+  }
+
+  .carta-cuerpo {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(1.1rem, 4.4vw, 1.32rem);
+    line-height: 1.72;
+    color: var(--tinta, #3B2F2F);
+    overflow-wrap: anywhere;
+  }
+
+  .carta-cuerpo p {
+    margin: 0 0 1.2rem;
+  }
+
+  .carta-pie {
+    margin-top: 2.2rem;
+    padding-top: 1.35rem;
+    border-top: 1px solid rgba(109, 22, 21, 0.12);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .carta-firma {
+    font-size: clamp(1.75rem, 6vw, 2.1rem);
+    color: var(--vino, #6D1615);
+    margin: 0;
+  }
+
+  .btn-bloquear {
+    padding: 0.58rem 0.95rem;
+    border-radius: 6px;
+    border: 1px solid rgba(109, 22, 21, 0.28);
+    background: transparent;
+    color: var(--vino, #6D1615);
+    font-size: 0.68rem;
+    letter-spacing: 0.13em;
+    cursor: pointer;
+    max-width: 100%;
+  }
+
+  .btn-bloquear:hover {
+    background: rgba(109, 22, 21, 0.06);
+  }
+
+  @media (max-width: 600px) {
+    .section-carta {
+      padding: 2.5rem 0.85rem 4rem;
+    }
+
+    .carta-lock-card {
+      padding: 1.9rem 1.15rem;
+      border-radius: 12px;
+    }
+
+    .carta-papel {
+      padding: 1.5rem 1.1rem;
+      border-radius: 12px;
+    }
+
+    .carta-pie {
+      flex-direction: column;
+      align-items: stretch;
+      text-align: center;
+    }
+
+    .btn-bloquear {
+      width: 100%;
+    }
+  }
+</style>

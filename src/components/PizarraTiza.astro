@@ -1,0 +1,619 @@
+---
+const TIZAS = [
+  { nombre: 'Blanco tiza', hex: '#FAF6F0' },
+  { nombre: 'Crema cálido', hex: '#F3DFC1' },
+  { nombre: 'Amarillo Van Gogh', hex: '#F7D060' },
+  { nombre: 'Dorado miel', hex: '#DA9832' },
+  { nombre: 'Durazno', hex: '#F4A27E' },
+  { nombre: 'Rosa rubor', hex: '#E8A5B0' },
+  { nombre: 'Coral vivo', hex: '#E86F68' },
+  { nombre: 'Carmesí suave', hex: '#C84B59' },
+  { nombre: 'Lavanda', hex: '#C3A6E0' },
+  { nombre: 'Azul estrellado', hex: '#6BA4D9' },
+  { nombre: 'Celeste cielo', hex: '#9AD4E8' },
+  { nombre: 'Turquesa', hex: '#5BB5B0' },
+  { nombre: 'Verde menta', hex: '#98D4A8' },
+  { nombre: 'Verde oliva claro', hex: '#B8C97E' },
+];
+---
+
+<section id="pizarra" class="section-pizarra">
+  <div class="container pizarra-contenido">
+    <p class="sans-caps section-kicker">UN RINCÓN PARA NOSOTROS</p>
+    <h2 class="script-font section-title">Nuestra Pizarra de Tizas</h2>
+    <p class="section-desc">Elige un color de tiza y dibuja o escríbeme algo bonito.</p>
+
+    <!-- Marco dorado estilo barroco -->
+    <div class="marco-barroco">
+      <!-- Adornos barrocos en las 4 esquinas -->
+      <svg class="esquina-barroca esq-tl" viewBox="0 0 80 80" aria-hidden="true">
+        <defs>
+          <linearGradient id="oroGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFF0B3" />
+            <stop offset="45%" stop-color="#D4A23E" />
+            <stop offset="100%" stop-color="#7D5614" />
+          </linearGradient>
+        </defs>
+        <path d="M4 74 C4 36, 36 4, 74 4 C54 14, 42 26, 36 44 C30 28, 22 20, 10 14 C18 28, 22 42, 16 58 C12 64, 8 70, 4 74 Z" fill="url(#oroGrad)" />
+        <circle cx="22" cy="22" r="4.5" fill="#FFF3C4" opacity="0.85" />
+      </svg>
+
+      <svg class="esquina-barroca esq-tr" viewBox="0 0 80 80" aria-hidden="true">
+        <path d="M4 74 C4 36, 36 4, 74 4 C54 14, 42 26, 36 44 C30 28, 22 20, 10 14 C18 28, 22 42, 16 58 C12 64, 8 70, 4 74 Z" fill="url(#oroGrad)" />
+        <circle cx="22" cy="22" r="4.5" fill="#FFF3C4" opacity="0.85" />
+      </svg>
+
+      <svg class="esquina-barroca esq-bl" viewBox="0 0 80 80" aria-hidden="true">
+        <path d="M4 74 C4 36, 36 4, 74 4 C54 14, 42 26, 36 44 C30 28, 22 20, 10 14 C18 28, 22 42, 16 58 C12 64, 8 70, 4 74 Z" fill="url(#oroGrad)" />
+        <circle cx="22" cy="22" r="4.5" fill="#FFF3C4" opacity="0.85" />
+      </svg>
+
+      <svg class="esquina-barroca esq-br" viewBox="0 0 80 80" aria-hidden="true">
+        <path d="M4 74 C4 36, 36 4, 74 4 C54 14, 42 26, 36 44 C30 28, 22 20, 10 14 C18 28, 22 42, 16 58 C12 64, 8 70, 4 74 Z" fill="url(#oroGrad)" />
+        <circle cx="22" cy="22" r="4.5" fill="#FFF3C4" opacity="0.85" />
+      </svg>
+
+      <!-- Moldura interior del marco -->
+      <div class="moldura-interior">
+        <div class="canvas-wrapper">
+          <canvas id="canvas-pizarra"></canvas>
+        </div>
+
+        <!-- Barra de herramientas: paleta amplia + grosores + acciones -->
+        <div class="pizarra-toolbar">
+          <div class="paleta-tizas" role="group" aria-label="Paleta de colores de tiza">
+            {TIZAS.map((tiza, idx) => (
+              <button
+                type="button"
+                class={`tiza-btn ${idx === 0 ? 'activa' : ''}`}
+                data-color={tiza.hex}
+                title={tiza.nombre}
+                aria-label={tiza.nombre}
+                style={`background-color: ${tiza.hex};`}
+              ></button>
+            ))}
+          </div>
+
+          <div class="acciones-pizarra">
+            <div class="grosores-grupo" role="group" aria-label="Grosor de tiza">
+              <button type="button" class="grosor-btn" data-size="2.5" title="Trazo fino" aria-label="Trazo fino">
+                <span class="punto-grosor p-fino"></span>
+              </button>
+              <button type="button" class="grosor-btn activo" data-size="4.5" title="Trazo medio" aria-label="Trazo medio">
+                <span class="punto-grosor p-medio"></span>
+              </button>
+              <button type="button" class="grosor-btn" data-size="8" title="Trazo grueso" aria-label="Trazo grueso">
+                <span class="punto-grosor p-grueso"></span>
+              </button>
+            </div>
+
+            <button type="button" id="btn-borrador" class="tool-pill" title="Borrador">
+              Borrador
+            </button>
+
+            <button type="button" id="btn-guardar-pizarra" class="tool-pill tool-gold" title="Guardar dibujo">
+              Guardar
+            </button>
+
+            <button type="button" id="btn-limpiar-pizarra" class="tool-pill tool-clear">
+              Borrar todo
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const canvas = document.getElementById('canvas-pizarra');
+  const ctx = canvas?.getContext('2d');
+  const botonesColor = Array.from(document.querySelectorAll('.tiza-btn'));
+  const botonesGrosor = Array.from(document.querySelectorAll('.grosor-btn'));
+  const btnBorrador = document.getElementById('btn-borrador');
+  const btnGuardar = document.getElementById('btn-guardar-pizarra');
+  const btnLimpiar = document.getElementById('btn-limpiar-pizarra');
+
+  const STORAGE_KEY = 'hannah_erik_pizarra_negra_v1';
+
+  let dibujando = false;
+  let colorActual = '#FAF6F0';
+  let grosorActual = 4.5;
+  let modoBorrador = false;
+  let ultimoX = 0;
+  let ultimoY = 0;
+
+  function ajustarTamanoCanvas() {
+    if (!canvas || !ctx) return;
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    // Respaldar trazo actual antes de redimensionar
+    const temp = document.createElement('canvas');
+    temp.width = canvas.width;
+    temp.height = canvas.height;
+    if (temp.width > 0 && temp.height > 0) {
+      temp.getContext('2d')?.drawImage(canvas, 0, 0);
+    }
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(rect.width * dpr);
+    canvas.height = Math.round(rect.height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    if (temp.width > 0 && temp.height > 0) {
+      ctx.drawImage(temp, 0, 0, rect.width, rect.height);
+    }
+  }
+
+  function cargarGuardado() {
+    if (!canvas || !ctx) return;
+    const dataUrl = localStorage.getItem(STORAGE_KEY);
+    if (!dataUrl) return;
+    const img = new Image();
+    img.onload = () => {
+      const rect = canvas.getBoundingClientRect();
+      ctx.drawImage(img, 0, 0, rect.width, rect.height);
+    };
+    img.src = dataUrl;
+  }
+
+  function guardarEstado() {
+    if (!canvas) return;
+    try {
+      localStorage.setItem(STORAGE_KEY, canvas.toDataURL('image/png'));
+    } catch (_) {}
+  }
+
+  function obtenerCoordenadas(e) {
+    if (!canvas) return { x: 0, y: 0 };
+    const rect = canvas.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    return {
+      x: clientX - rect.left,
+      y: clientY - rect.top,
+    };
+  }
+
+  function iniciarTrazo(e) {
+    if (!ctx) return;
+    dibujando = true;
+    const { x, y } = obtenerCoordenadas(e);
+    ultimoX = x;
+    ultimoY = y;
+    trazar(e);
+  }
+
+  function trazar(e) {
+    if (!dibujando || !ctx) return;
+    if (e.cancelable) e.preventDefault();
+    const { x, y } = obtenerCoordenadas(e);
+
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    if (modoBorrador) {
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.lineWidth = grosorActual * 3.2;
+      ctx.beginPath();
+      ctx.moveTo(ultimoX, ultimoY);
+      ctx.lineTo(x, y);
+      ctx.stroke();
+    } else {
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.strokeStyle = colorActual;
+      ctx.shadowColor = colorActual;
+      ctx.shadowBlur = 1.6;
+      ctx.lineWidth = grosorActual;
+      ctx.beginPath();
+      ctx.moveTo(ultimoX, ultimoY);
+      ctx.lineTo(x, y);
+      ctx.stroke();
+
+      // Pequeño grano efecto tiza natural
+      ctx.fillStyle = colorActual;
+      ctx.globalAlpha = 0.35;
+      for (let i = 0; i < 3; i++) {
+        const ox = x + (Math.random() - 0.5) * grosorActual;
+        const oy = y + (Math.random() - 0.5) * grosorActual;
+        ctx.fillRect(ox, oy, 1.2, 1.2);
+      }
+    }
+
+    ctx.restore();
+    ultimoX = x;
+    ultimoY = y;
+  }
+
+  function terminarTrazo() {
+    if (!dibujando) return;
+    dibujando = false;
+    guardarEstado();
+  }
+
+  botonesColor.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      modoBorrador = false;
+      btnBorrador?.classList.remove('activo');
+      botonesColor.forEach((b) => b.classList.remove('activa'));
+      btn.classList.add('activa');
+      colorActual = btn.dataset.color || '#FAF6F0';
+    });
+  });
+
+  botonesGrosor.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      botonesGrosor.forEach((b) => b.classList.remove('activo'));
+      btn.classList.add('activo');
+      grosorActual = Number(btn.dataset.size) || 4.5;
+    });
+  });
+
+  btnBorrador?.addEventListener('click', () => {
+    modoBorrador = !modoBorrador;
+    btnBorrador.classList.toggle('activo', modoBorrador);
+    if (modoBorrador) {
+      botonesColor.forEach((b) => b.classList.remove('activa'));
+    } else if (!document.querySelector('.tiza-btn.activa') && botonesColor[0]) {
+      botonesColor[0].classList.add('activa');
+      colorActual = botonesColor[0].dataset.color || '#FAF6F0';
+    }
+  });
+
+  btnLimpiar?.addEventListener('click', () => {
+    if (!canvas || !ctx) return;
+    const rect = canvas.getBoundingClientRect();
+    ctx.clearRect(0, 0, rect.width, rect.height);
+    localStorage.removeItem(STORAGE_KEY);
+  });
+
+  btnGuardar?.addEventListener('click', () => {
+    if (!canvas) return;
+    const exportCanvas = document.createElement('canvas');
+    exportCanvas.width = canvas.width;
+    exportCanvas.height = canvas.height;
+    const eCtx = exportCanvas.getContext('2d');
+    if (!eCtx) return;
+    eCtx.fillStyle = '#141416';
+    eCtx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+    eCtx.drawImage(canvas, 0, 0);
+
+    const enlace = document.createElement('a');
+    enlace.download = 'nuestra-pizarra.png';
+    enlace.href = exportCanvas.toDataURL('image/png');
+    enlace.click();
+  });
+
+  canvas?.addEventListener('mousedown', iniciarTrazo);
+  canvas?.addEventListener('mousemove', trazar);
+  window.addEventListener('mouseup', terminarTrazo);
+
+  canvas?.addEventListener('touchstart', iniciarTrazo, { passive: false });
+  canvas?.addEventListener('touchmove', trazar, { passive: false });
+  window.addEventListener('touchend', terminarTrazo);
+
+  ajustarTamanoCanvas();
+  cargarGuardado();
+  window.addEventListener('resize', ajustarTamanoCanvas);
+  window.addEventListener('orientationchange', () => {
+    setTimeout(ajustarTamanoCanvas, 150);
+  });
+</script>
+
+<style>
+  .section-pizarra {
+    position: relative;
+    background-color: #1D2A3A;
+    background-image:
+      linear-gradient(
+        180deg,
+        rgba(18, 22, 32, 0.56) 0%,
+        rgba(24, 28, 38, 0.44) 50%,
+        rgba(16, 20, 28, 0.62) 100%
+      ),
+      url('/assets/van-gogh.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 5rem 1.5rem 6rem;
+    text-align: center;
+    overflow-x: hidden;
+  }
+
+  .container {
+    max-width: 1020px;
+    margin: 0 auto;
+  }
+
+  .section-kicker {
+    color: #F3DFC1;
+    letter-spacing: 0.22em;
+    font-size: 0.82rem;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  }
+
+  .section-title {
+    font-size: clamp(2.8rem, 6vw, 4.1rem);
+    color: #FCE694;
+    margin: 0.35rem 0;
+    text-shadow: 0 3px 14px rgba(0, 0, 0, 0.55);
+  }
+
+  .section-desc {
+    font-size: 1.08rem;
+    color: #FAF6F0;
+    margin-bottom: 2.6rem;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  }
+
+  /* --- Marco dorado estilo barroco --- */
+  .marco-barroco {
+    position: relative;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 22px;
+    border-radius: 18px;
+    background: linear-gradient(
+      135deg,
+      #F7DF8B 0%,
+      #C99738 18%,
+      #8A5F16 36%,
+      #E8C66A 52%,
+      #9B6E1D 72%,
+      #F2D67B 88%,
+      #7D5411 100%
+    );
+    box-shadow:
+      0 24px 48px rgba(0, 0, 0, 0.52),
+      inset 0 2px 3px rgba(255, 249, 214, 0.85),
+      inset 0 -3px 6px rgba(68, 42, 6, 0.8),
+      0 0 0 2px #6B480F;
+  }
+
+  .moldura-interior {
+    position: relative;
+    border-radius: 10px;
+    padding: 12px;
+    background: linear-gradient(145deg, #6E4B12, #B8872E 50%, #5B3C0C);
+    box-shadow:
+      inset 0 3px 8px rgba(0, 0, 0, 0.65),
+      0 1px 0 rgba(255, 242, 190, 0.55);
+  }
+
+  /* Esquinas barrocas ornamentales */
+  .esquina-barroca {
+    position: absolute;
+    width: 64px;
+    height: 64px;
+    z-index: 4;
+    pointer-events: none;
+    filter: drop-shadow(0 3px 5px rgba(42, 24, 3, 0.65));
+  }
+
+  .esq-tl { top: 4px; left: 4px; }
+  .esq-tr { top: 4px; right: 4px; transform: scaleX(-1); }
+  .esq-bl { bottom: 4px; left: 4px; transform: scaleY(-1); }
+  .esq-br { bottom: 4px; right: 4px; transform: scale(-1, -1); }
+
+  /* Interior negro de la pizarra */
+  .canvas-wrapper {
+    position: relative;
+    width: 100%;
+    height: 410px;
+    border-radius: 6px;
+    background-color: #141416;
+    background-image:
+      radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0),
+      radial-gradient(circle at 50% 42%, #1E1F23 0%, #111113 100%);
+    background-size: 18px 18px, 100% 100%;
+    box-shadow:
+      inset 0 6px 18px rgba(0, 0, 0, 0.85),
+      inset 0 0 0 2px #3C2809;
+    overflow: hidden;
+  }
+
+  #canvas-pizarra {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+    touch-action: none;
+  }
+
+  /* Barra de herramientas inferior */
+  .pizarra-toolbar {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: linear-gradient(180deg, rgba(36, 24, 8, 0.88), rgba(24, 16, 6, 0.94));
+    border: 1px solid rgba(232, 198, 106, 0.35);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .paleta-tizas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .tiza-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
+  }
+
+  .tiza-btn:hover {
+    transform: translateY(-2px) scale(1.1);
+  }
+
+  .tiza-btn.activa {
+    transform: scale(1.18);
+    border-color: #FFF3C4;
+    box-shadow: 0 0 0 2px #D4A23E, 0 4px 10px rgba(0, 0, 0, 0.6);
+  }
+
+  .acciones-pizarra {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .grosores-grupo {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(255, 255, 255, 0.06);
+    padding: 3px 6px;
+    border-radius: 999px;
+    border: 1px solid rgba(232, 198, 106, 0.25);
+  }
+
+  .grosor-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .grosor-btn.activo {
+    background: rgba(232, 198, 106, 0.28);
+  }
+
+  .punto-grosor {
+    display: block;
+    border-radius: 50%;
+    background: #FAF6F0;
+  }
+
+  .p-fino { width: 4px; height: 4px; }
+  .p-medio { width: 7px; height: 7px; }
+  .p-grueso { width: 11px; height: 11px; }
+
+  .tool-pill {
+    padding: 0.42rem 0.85rem;
+    border-radius: 6px;
+    border: 1px solid rgba(232, 198, 106, 0.45);
+    background: rgba(250, 246, 240, 0.1);
+    color: #FAF6F0;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+
+  .tool-pill:hover {
+    background: rgba(250, 246, 240, 0.2);
+  }
+
+  .tool-pill.activo {
+    background: #E8C66A;
+    color: #1F1505;
+    font-weight: 600;
+  }
+
+  .tool-gold {
+    background: rgba(212, 162, 62, 0.25);
+    color: #FCE694;
+  }
+
+  .tool-clear {
+    background: #FAF6F0;
+    color: #3D260A;
+    border-color: #FAF6F0;
+    font-weight: 600;
+  }
+
+  .tool-clear:hover {
+    background: #F3DFC1;
+  }
+
+  @media (max-width: 720px) {
+    .section-pizarra {
+      padding: 3.5rem 0.75rem 4.5rem;
+    }
+
+    .section-desc {
+      font-size: 0.98rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .marco-barroco {
+      padding: 12px;
+      border-radius: 14px;
+    }
+
+    .moldura-interior {
+      padding: 7px;
+      border-radius: 8px;
+    }
+
+    .esquina-barroca {
+      width: 38px;
+      height: 38px;
+    }
+
+    .canvas-wrapper {
+      height: 300px;
+    }
+
+    .pizarra-toolbar {
+      padding: 8px;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .paleta-tizas {
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .tiza-btn {
+      width: 24px;
+      height: 24px;
+    }
+
+    .acciones-pizarra {
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .tool-pill {
+      padding: 0.38rem 0.68rem;
+      font-size: 0.68rem;
+    }
+  }
+
+  @media (max-width: 400px) {
+    .canvas-wrapper {
+      height: 265px;
+    }
+
+    .esquina-barroca {
+      width: 32px;
+      height: 32px;
+    }
+
+    .tiza-btn {
+      width: 22px;
+      height: 22px;
+    }
+  }
+</style>

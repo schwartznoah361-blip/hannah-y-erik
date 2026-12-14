@@ -29,7 +29,7 @@ function generarHashPin(pin) {
             data-pin-hash={hashEsperado}
             aria-label={`Abrir ${sobre.titulo}`}
           >
-            <span class="pin-badge" data-pin-badge>ðŸ”’ PIN</span>
+            <span class="pin-badge" data-pin-badge>🔒 PIN</span>
             <div class="env-flap"></div>
             <div class="env-letter-peek">
               <span class="script-font">{sobre.titulo}</span>
@@ -46,10 +46,10 @@ function generarHashPin(pin) {
   <div id="modal-pin" class="pin-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="pin-titulo">
     <div class="pin-backdrop" data-cerrar-pin></div>
     <div class="pin-box">
-      <button type="button" class="pin-close" data-cerrar-pin aria-label="Cerrar ventana de PIN">âœ•</button>
+      <button type="button" class="pin-close" data-cerrar-pin aria-label="Cerrar ventana de PIN">✕</button>
       <p class="sans-caps pin-sobre-label" id="pin-sobre-label">SOBRE I</p>
       <h3 class="script-font pin-titulo" id="pin-titulo">Ingresa el PIN de hoy</h3>
-      <p class="pin-texto">PÃ­dele a {CONFIG.nombre2} el PIN de este dÃ­a para abrir este sobre.</p>
+      <p class="pin-texto">Pídele a {CONFIG.nombre2} el PIN de este día para abrir este sobre.</p>
 
       <form id="form-pin" class="pin-form">
         <input
@@ -62,11 +62,11 @@ function generarHashPin(pin) {
           spellcheck="false"
           id="input-pin"
           class="pin-input"
-          placeholder="â€¢â€¢â€¢â€¢"
+          placeholder="••••"
           maxlength="16"
           required
         />
-        <p id="pin-error" class="pin-error" hidden>Ese PIN no coincide. IntÃ©ntalo de nuevo.</p>
+        <p id="pin-error" class="pin-error" hidden>Ese PIN no coincide. Inténtalo de nuevo.</p>
         <button type="submit" class="sans-caps pin-submit">ABRIR SOBRE</button>
       </form>
     </div>
@@ -75,7 +75,7 @@ function generarHashPin(pin) {
   <!-- Modal al abrir el sobre -->
   <dialog id="modal-sobre" class="sobre-modal">
     <div class="modal-paper">
-      <button type="button" id="cerrar-modal" class="close-btn" aria-label="Cerrar sobre">âœ•</button>
+      <button type="button" id="cerrar-modal" class="close-btn" aria-label="Cerrar sobre">✕</button>
       <div class="modal-grid">
         <div class="video-frame">
           <video id="modal-video" controls playsinline preload="metadata"></video>
@@ -131,7 +131,7 @@ function generarHashPin(pin) {
         parsed.forEach((item) => ids.add(String(item)));
       }
     } catch {
-      // Si localStorage estÃ¡ bloqueado en el telÃ©fono, sigue funcionando en memoria
+      // Si localStorage está bloqueado en el teléfono, sigue funcionando en memoria
     }
     return ids;
   }
@@ -144,7 +144,7 @@ function generarHashPin(pin) {
       actuales.add(key);
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(actuales)));
     } catch {
-      // Ignorar si el almacenamiento estÃ¡ restringido
+      // Ignorar si el almacenamiento está restringido
     }
   }
 
@@ -152,7 +152,7 @@ function generarHashPin(pin) {
     card.classList.remove('bloqueado');
     card.classList.add('desbloqueado');
     const badge = card.querySelector('[data-pin-badge]');
-    if (badge) badge.textContent = 'âœ“ Libre';
+    if (badge) badge.textContent = '✓ Libre';
   }
 
   function abrirModalSobre(card) {
@@ -289,7 +289,7 @@ function generarHashPin(pin) {
       rgba(92, 82, 58, 0.36) 52%,
       rgba(52, 32, 26, 0.48) 100%
     ),
-    url('/hannah-y-erik/assets/fondo-campestre.png');
+    url('/assets/fondo-campestre.png');
   background-size: cover;
   background-position: center bottom;
   background-repeat: no-repeat;

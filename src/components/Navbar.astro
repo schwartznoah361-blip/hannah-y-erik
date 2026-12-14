@@ -1,19 +1,19 @@
----
+﻿---
 const pathname = Astro.url.pathname;
 
 const links = [
   { href: "/", label: "Inicio" },
   { href: "/sobres", label: "10 Sobres" },
   { href: "/vinilos", label: "5 Vinilos" },
-  { href: "/nota-diaria", label: "Nota del Día" },
+  { href: "/nota-diaria", label: "Nota del DÃ­a" },
   { href: "/pizarra", label: "Pizarra" },
-  { href: "/carta", label: "🔒 Carta" }
+  { href: "/carta", label: "ðŸ”’ Carta" }
 ];
 ---
 
 <nav class="top-nav" aria-label="Secciones principales">
   <div class="nav-inner">
-    <a href="/" class="nav-brand script-font">Hannah & Erik</a>
+    <a href="/hannah-y-erik/" class="nav-brand script-font">Hannah & Erik</a>
 
     <ul class="nav-links">
       {links.map((item) => {

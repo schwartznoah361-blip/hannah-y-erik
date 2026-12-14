@@ -200,15 +200,24 @@ function generarHashPin(pin) {
   }
 
   function cerrarSobre() {
-    if (videoEl && typeof videoEl.pause === 'function') {
-      videoEl.pause();
-      videoEl.removeAttribute('src');
-    }
-    if (modal && typeof modal.close === 'function' && modal.open) {
-      modal.close();
-    }
-    cards.forEach((c) => c.classList.remove('is-open'));
+  if (videoEl && typeof videoEl.pause === 'function') {
+    videoEl.pause();
+    videoEl.removeAttribute('src');
   }
+  if (modal && typeof modal.close === 'function' && modal.open) {
+    modal.close();
+  }
+  cards.forEach((c) => {
+    c.classList.remove('is-open');
+    const tienePin = Boolean((c.dataset.pinHash || '').trim());
+    if (tienePin) {
+      c.classList.remove('desbloqueado');
+      c.classList.add('bloqueado');
+      const badge = c.querySelector('[data-pin-badge]');
+      if (badge) badge.textContent = '🔒 PIN';
+    }
+  });
+}
 
   const desbloqueadosIniciales = leerDesbloqueados();
 

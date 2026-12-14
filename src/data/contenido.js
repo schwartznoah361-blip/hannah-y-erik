@@ -103,35 +103,35 @@ export const VINILOS = [
     id: 1,
     titulo: "Canción I",
     artista: "Nuestra melodía",
-    audioUrl: "/audios/cancion1.mp3",
+    audioUrl: "/hannah-y-erik/audios/cancion1.mp3",
     colorEtiqueta: "#04474B"
   },
   {
     id: 2,
     titulo: "Canción II",
     artista: "Para recordarnos",
-    audioUrl: "/audios/cancion2.mp3",
+    audioUrl: "/hannah-y-erik/audios/cancion2.mp3",
     colorEtiqueta: "#DA9832"
   },
   {
     id: 3,
     titulo: "Canción III",
     artista: "Noches tranquilas",
-    audioUrl: "/audios/cancion3.mp3",
+    audioUrl: "/hannah-y-erik/audios/cancion3.mp3",
     colorEtiqueta: "#6D1615"
   },
   {
     id: 4,
     titulo: "Canción IV",
     artista: "Siempre tú",
-    audioUrl: "/audios/cancion4.mp3",
+    audioUrl: "/hannah-y-erik/audios/cancion4.mp3",
     colorEtiqueta: "#739899"
   },
   {
     id: 5,
     titulo: "Canción V",
     artista: "30 de Noviembre",
-    audioUrl: "/audios/cancion5.mp3",
+    audioUrl: "/hannah-y-erik/audios/cancion5.mp3",
     colorEtiqueta: "#E3B3A9"
   }
 ];

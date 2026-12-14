@@ -6,10 +6,10 @@
   mes: "Noviembre",
   subtituloHero: "Una pequeÃ±a colecciÃ³n de nuestra historia",
   fotosCollage: [
-    "/fotos/foto1.png",
-    "/fotos/foto2.png",
-    "/fotos/foto3.png",
-    "/fotos/foto4.png"
+    "/hannah-y-erik/fotos/foto1.png",
+    "/hannah-y-erik/fotos/foto2.png",
+    "/hannah-y-erik/fotos/foto3.png",
+    "/hannah-y-erik/fotos/foto4.png"
   ]
 };
 

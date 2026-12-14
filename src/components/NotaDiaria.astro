@@ -1,4 +1,4 @@
----
+﻿---
 import { NOTAS_DIARIAS, CONFIG } from '../data/contenido.js';
 ---
 
@@ -108,11 +108,11 @@ import { NOTAS_DIARIAS, CONFIG } from '../data/contenido.js';
     </svg>
   </div>
 
-  <!-- Contenedor para la lluvia de flores al tocar el corazón de la frase -->
+  <!-- Contenedor para la lluvia de flores al tocar el corazÃ³n de la frase -->
   <div id="lluvia-flores-wrap" class="lluvia-flores-wrap" aria-hidden="true"></div>
 
   <div class="container nota-layout">
-    <!-- Columna izquierda: Calendario del mes con corazones por cada día pasado -->
+    <!-- Columna izquierda: Calendario del mes con corazones por cada dÃ­a pasado -->
     <div class="calendario-bloque">
       <h2 id="cal-titulo-mes" class="cal-mes-titulo">DICIEMBRE 2026</h2>
 
@@ -127,17 +127,17 @@ import { NOTAS_DIARIAS, CONFIG } from '../data/contenido.js';
       </div>
 
       <div id="cal-dias-grid" class="cal-grid"></div>
-      <p class="cal-leyenda">Un corazón por cada día compartido contigo</p>
+      <p class="cal-leyenda">Un corazÃ³n por cada dÃ­a compartido contigo</p>
     </div>
 
-    <!-- Columna derecha: Corazón grande vino con la frase del día -->
+    <!-- Columna derecha: CorazÃ³n grande vino con la frase del dÃ­a -->
     <div class="corazon-frase-wrap">
       <div
         id="corazon-frase-card"
         class="corazon-card"
         role="button"
         tabindex="0"
-        aria-label="Toca el corazón para lanzar una lluvia de flores"
+        aria-label="Toca el corazÃ³n para lanzar una lluvia de flores"
       >
         <svg class="corazon-svg" viewBox="0 0 512 465" aria-hidden="true" preserveAspectRatio="none">
           <path
@@ -175,7 +175,7 @@ import { NOTAS_DIARIAS, CONFIG } from '../data/contenido.js';
   ];
 
   const DIAS_SEMANA = [
-    'Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'
+    'Domingo', 'Lunes', 'Martes', 'MiÃ©rcoles', 'Jueves', 'Viernes', 'SÃ¡bado'
   ];
 
   // 1. Actualizar encabezado del calendario y fecha de la tarjeta
@@ -189,7 +189,7 @@ import { NOTAS_DIARIAS, CONFIG } from '../data/contenido.js';
     fechaTextoEl.textContent = `${DIAS_SEMANA[hoy.getDay()]}, ${diaHoy} de ${MESES_TITULO[mes]}`;
   }
 
-  // 2. Seleccionar nota diaria rotativa según el día del año
+  // 2. Seleccionar nota diaria rotativa segÃºn el dÃ­a del aÃ±o
   const inicioAnio = new Date(anio, 0, 0);
   const diff = hoy - inicioAnio;
   const unDia = 1000 * 60 * 60 * 24;
@@ -198,10 +198,10 @@ import { NOTAS_DIARIAS, CONFIG } from '../data/contenido.js';
   const fraseEl = document.getElementById('nota-frase-texto');
   if (fraseEl && Array.isArray(notas) && notas.length > 0) {
     const indice = diaDelAnio % notas.length;
-    fraseEl.textContent = `“${notas[indice]}”`;
+    fraseEl.textContent = `â€œ${notas[indice]}â€`;
   }
 
-  // 3. Construir cuadrícula del calendario (Lunes a Domingo)
+  // 3. Construir cuadrÃ­cula del calendario (Lunes a Domingo)
   const gridEl = document.getElementById('cal-dias-grid');
   if (gridEl) {
     const primerDiaSemana = new Date(anio, mes, 1).getDay();
@@ -222,12 +222,12 @@ import { NOTAS_DIARIAS, CONFIG } from '../data/contenido.js';
 
       if (d < diaHoy) {
         celda.className = 'cal-celda cal-pasado';
-        celda.title = `Día ${d} completado`;
-        celda.innerHTML = `<span class="mini-corazon" aria-hidden="true">♥</span><span class="num-superpuesto">${d}</span>`;
+        celda.title = `DÃ­a ${d} completado`;
+        celda.innerHTML = `<span class="mini-corazon" aria-hidden="true">â™¥</span><span class="num-superpuesto">${d}</span>`;
       } else if (d === diaHoy) {
         celda.className = 'cal-celda cal-hoy';
         celda.setAttribute('aria-current', 'date');
-        celda.innerHTML = `<span class="hoy-corazon" aria-hidden="true">♥</span><span class="hoy-numero">${d}</span>`;
+        celda.innerHTML = `<span class="hoy-corazon" aria-hidden="true">â™¥</span><span class="hoy-numero">${d}</span>`;
       } else {
         celda.className = `cal-celda cal-futuro ${esDomingo ? 'cal-domingo' : ''}`;
         celda.textContent = String(d);
@@ -249,11 +249,11 @@ import { NOTAS_DIARIAS, CONFIG } from '../data/contenido.js';
     }
   }
 
-// 4. Lluvia de flores de varios tamaños: caen sin esfumarse, se quedan 5s y desaparecen juntas
+// 4. Lluvia de flores de varios tamaÃ±os: caen sin esfumarse, se quedan 5s y desaparecen juntas
   const corazonCard = document.getElementById('corazon-frase-card');
   const lluviaFloresWrap = document.getElementById('lluvia-flores-wrap');
 
-  const FLORES = ['✿', '❀', '❁', '✾'];
+  const FLORES = ['âœ¿', 'â€', 'â', 'âœ¾'];
   const COLORES_FLORES = ['#E3B3A9', '#DA9832', '#6D1615', '#739899', '#D87A74'];
 
   function lanzarLluviaDeFlores() {
@@ -267,7 +267,7 @@ import { NOTAS_DIARIAS, CONFIG } from '../data/contenido.js';
       flor.className = 'flor-lluvia';
       flor.textContent = FLORES[i % FLORES.length];
 
-      // Variedad clara de tamaños (chicas, medianas y grandes)
+      // Variedad clara de tamaÃ±os (chicas, medianas y grandes)
       const factorTam = Math.random();
       const tam =
         factorTam < 0.35
@@ -276,7 +276,7 @@ import { NOTAS_DIARIAS, CONFIG } from '../data/contenido.js';
             ? 1.25 + Math.random() * 0.45
             : 1.72 + Math.random() * 0.42;
 
-      // Posición horizontal por toda la pantalla y altura de acumulación variada
+      // PosiciÃ³n horizontal por toda la pantalla y altura de acumulaciÃ³n variada
       const leftPct = Math.random() * 100;
       const caidaDuracion = 1.15 + Math.random() * 0.75; // ~1.15s a 1.9s para caer
       const retraso = Math.random() * 0.55;
@@ -539,7 +539,7 @@ import { NOTAS_DIARIAS, CONFIG } from '../data/contenido.js';
     color: var(--salvia-gris, #739899);
   }
 
-  /* --- Corazón grande con la frase a la derecha --- */
+  /* --- CorazÃ³n grande con la frase a la derecha --- */
   .corazon-frase-wrap {
     display: flex;
     justify-content: center;

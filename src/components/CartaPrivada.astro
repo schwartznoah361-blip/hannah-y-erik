@@ -1,15 +1,15 @@
----
+﻿---
 ---
 
 <section id="carta-privada" class="section-carta">
   <div class="container">
     <!-- Bloqueo por PIN con candado visible arriba -->
     <div id="carta-bloqueo" class="carta-lock-card">
-      <div class="lock-candado-arriba" aria-hidden="true">🔒</div>
-      <p class="sans-caps lock-kicker">PRIVADA · PROTEGIDA CON PIN</p>
+      <div class="lock-candado-arriba" aria-hidden="true">ðŸ”’</div>
+      <p class="sans-caps lock-kicker">PRIVADA Â· PROTEGIDA CON PIN</p>
       <h2 class="script-font lock-title">Para User de Hannah</h2>
       <p class="lock-desc">
-        Este rincón tiene candado y PIN. Escribe nuestro PIN secreto para abrir la carta.
+        Este rincÃ³n tiene candado y PIN. Escribe nuestro PIN secreto para abrir la carta.
       </p>
 
       <form id="carta-pin-form" class="pin-form" autocomplete="off">
@@ -19,12 +19,12 @@
           class="pin-input"
           inputmode="numeric"
           maxlength="12"
-          placeholder="••••"
+          placeholder="â€¢â€¢â€¢â€¢"
           aria-label="Ingresa el PIN de la carta privada"
           required
         />
         <button type="submit" id="carta-abrir-btn" class="sans-caps pin-btn">
-          🔒 ABRIR CARTA
+          ðŸ”’ ABRIR CARTA
         </button>
       </form>
 
@@ -34,7 +34,7 @@
     <!-- Carta desbloqueada -->
     <article id="carta-contenido" class="carta-papel" hidden>
       <div class="carta-encabezado">
-        <p class="sans-caps carta-kicker">🔒 CARTA PRIVADA · CON PIN</p>
+        <p class="sans-caps carta-kicker">ðŸ”’ CARTA PRIVADA Â· CON PIN</p>
         <h1 class="script-font carta-titulo">Para User de Hannah</h1>
         <span class="carta-adorno"></span>
       </div>
@@ -44,7 +44,7 @@
       <div class="carta-pie">
         <p class="script-font carta-firma">Mau</p>
         <button type="button" id="carta-bloquear-btn" class="sans-caps btn-bloquear">
-          🔒 VOLVER A BLOQUEAR
+          ðŸ”’ VOLVER A BLOQUEAR
         </button>
       </div>
     </article>
@@ -58,20 +58,20 @@
   const COOLDOWN_MS = 30000;
 
   const PARRAFOS_CARTA = [
-    "No sé muy bien por dónde empezar, porque creo que hay muchas cosas que quisiera decirte y que, probablemente, no siempre encuentro la manera correcta de expresar. A veces me cuesta poner en palabras lo que siento, no porque no tenga nada que decir, sino porque hay personas que llegan a tu vida de una forma tan inesperada y empiezan a ocupar un lugar tan bonito que uno no sabe exactamente cómo explicarles lo mucho que significan. Y creo que eso me está pasando contigo.",
-    "Primero, quiero darte las gracias. Por escribir conmigo, por tu tiempo, por tu disposición, por cada conversación y por cada pequeña cosa que hemos ido compartiendo durante estas dos semanas en las que hemos tenido la oportunidad de conocernos un poquito más. Puede parecer poco tiempo cuando uno lo mira desde afuera, pero para mí ha sido suficiente para darme cuenta de que eres alguien a quien quiero muchísimo en este espacio que estamos construyendo. Hacía años que no encontraba a alguien con quien pudiera escribir de esta manera, con tanta libertad, con tantas ganas y, sobre todo, con esa sensación de que siempre hay algo más que podemos crear juntos. No sabes cuánto había extrañado sentirme así. Me has devuelto unas ganas de escribir que creí que ya no iba a encontrar con tanta facilidad, y eso es algo que no pienso dar por sentado.",
-    "Hay algo en tu manera de ser que me inspira muchísimo. No hablo solamente de cómo escribes, de las ideas que tienes o de la forma en la que llevas a Hannah, sino también de tu personalidad, de tus gustos, de tu manera de expresarte y de esa esencia tuya que he podido ir descubriendo poco a poco. Me gusta encontrarme con alguien con quien puedo compartir tantas cosas, descubrir otras tantas y sorprenderme con las coincidencias que tenemos. A veces pienso que no es casualidad que seamos ambos Acuario, aunque tú tengas ese lado Hufflepuff que seguramente compensa bastante mi naturaleza Slytherin. Y me hace gracia pensar en todas esas pequeñas coincidencias, en nuestros gustos compartidos y en las conversaciones que terminan llevándonos de un tema a otro. Son detalles que quizá parecen insignificantes, pero que para mí hacen que conocerte sea todavía más especial.",
-    "También quiero decirte algo que considero importante, y es que no quiero que tengas miedo de mí. No quiero que sientas que debes medir cada palabra, cada decisión o cada cosa que haces por temor a cómo pueda reaccionar. Sé que has pasado por situaciones que no han sido precisamente bonitas, que vienes de una experiencia que te hizo daño y de la que recién has podido salir, y no pretendo ignorar todo lo que eso puede significar para ti. No conozco cada rincón de lo que has vivido, pero sí sé que nadie debería tener que acostumbrarse a recibir cariño acompañado de miedo, incertidumbre o angustia. Mucho menos en un espacio que debería ser de disfrute, creatividad y compañía. No quiero convertirme en otra persona de la que tengas que protegerte, ni quiero que nuestra experiencia termine siendo algo que te haga sentir que tienes que caminar con cuidado.",
-    "Y precisamente por eso quiero hablarte también de ayer. Sé que estuve un poco cortante, que quizá mis respuestas fueron más secas de lo habitual y que no tuve la misma disposición de siempre. No fue porque hayas hecho algo malo, ni porque haya dejado de disfrutar de tu compañía o de valorar lo que tenemos. La verdad es que estaba asustado. Me encontré lidiando con una inseguridad que no supe gestionar demasiado bien y terminé dejando que se notara en mi manera de hablarte. Me dolió pensar en la posibilidad de que algún día pudieras marcharte, de que alguien de tu pasado regresara y que, por alguna razón, terminaras eligiendo volver a un lugar del que tanto te costó salir. Sé que me has asegurado que eso no va a pasar, y quiero confiar en lo que me dices. No quiero poner en duda tu palabra ni hacerte sentir que tienes que demostrarme constantemente que vas a quedarte.",
-    "Supongo que, a veces, cuando uno encuentra algo que le hace bien después de tanto tiempo, aparece también el miedo de perderlo. Y ayer me ganó un poco ese miedo. Pero quiero aprender a manejarlo sin que termine afectándote, porque no sería justo que tuvieras que hacerte responsable de inseguridades que me corresponde trabajar a mí. No quiero que sientas que tienes que quedarte por temor a lastimarme, ni que nuestra complicidad se convierta en una obligación. Quiero que estés aquí porque te nace, porque disfrutas de esto tanto como yo y porque encuentras en nuestra compañía un lugar al que te gusta regresar.",
-    "Quiero que sepas que valoro muchísimo tu presencia. Que no eres simplemente alguien con quien comparto un personaje o con quien desarrollo una historia. Detrás de Hannah hay una persona a la que he empezado a apreciar genuinamente, alguien cuya personalidad me interesa conocer, con quien me gusta conversar y a quien quiero seguir descubriendo más allá de las circunstancias que nos hicieron coincidir. Me interesa la persona que eres, tus ocurrencias, tus gustos, tus pequeñas manías, tus opiniones y hasta esas cosas que todavía no hemos tenido oportunidad de contarnos. Me gusta que podamos encontrar puntos en común, pero también me gusta pensar que todavía nos quedan muchísimas cosas por descubrir el uno del otro.",
-    "Y si hay algo que quisiera que nunca olvidaras es que no tienes que ganarte mi cariño siendo perfecta, estando siempre disponible o respondiendo de determinada manera. No tienes que tener un buen día todo el tiempo, ni sentirte obligada a mantener una conversación cuando no tienes energía, ni pensar que un silencio va a cambiar lo que pienso de ti. Quiero que puedas ser tú misma, con tus días buenos y malos, con tus momentos de entusiasmo y también con aquellos en los que simplemente no tengas ganas de nada. No quiero que sientas que tienes que ofrecerme algo constantemente para que siga apreciándote. Ya hay muchas cosas de ti que valoro sin necesidad de pedirte absolutamente nada.",
-    "No sé qué tanto tiempo nos tenga reservado esta coincidencia, tampoco pretendo adelantarme a cosas que todavía no han sucedido. Lo único que sé es que, mientras me permitas estar aquí, voy a quererte, a apreciarte y a disfrutar de todo lo que podamos compartir. Te voy a querer durante todo el tiempo que me permitas hacerlo, sin convertir ese cariño en una deuda, sin pedirte que me prometas eternidades y sin hacerte sentir que tienes que corresponderme de una manera determinada. Me basta con que podamos seguir construyendo algo bonito, con que podamos reírnos, escribir, compartir nuestras ideas y crear historias de las que ambos nos sintamos orgullosos.",
-    "Gracias por estas dos semanas. Gracias por hacerme sentir que todavía puedo emocionarme tanto con escribir junto a alguien, por inspirarme de esa manera y por recordarme que detrás de cada personaje también puede haber una conexión humana muy bonita. Espero que sepas que tienes en mí a alguien que quiere verte disfrutar de esto, que quiere acompañarte y que jamás quisiera que sintieras que debes tener miedo de ser tú misma conmigo.",
-    "Y perdóname si ayer no supe demostrarte todo esto. A veces mi manera de protegerme termina siendo guardar distancia, cuando en realidad lo que quisiera es acercarme y decirte que tengo miedo, que me importas y que no quisiera perder algo que apenas está empezando a volverse tan especial para mí. Estoy aprendiendo también a no dejar que mis temores hablen más fuerte que el cariño que siento.",
-    "Te quiero muchísimo. Y espero que, cuando pienses en mí y en este pequeño universo que estamos creando entre Hannah y mi personaje, puedas hacerlo con tranquilidad, sabiendo que aquí no tienes que defenderte de nada. Que quiero que te sientas cómoda, querida, valorada y, sobre todo, libre de ser tú.",
-    "Me alegra muchísimo haberte encontrado. Y si algo tengo claro es que no quiero que estas dos semanas sean solamente un recuerdo bonito, sino el comienzo de muchas otras historias, conversaciones, risas y momentos que todavía nos quedan por compartir.",
-    "Con muchísimo cariño, siempre."
+    "No sÃ© muy bien por dÃ³nde empezar, porque creo que hay muchas cosas que quisiera decirte y que, probablemente, no siempre encuentro la manera correcta de expresar. A veces me cuesta poner en palabras lo que siento, no porque no tenga nada que decir, sino porque hay personas que llegan a tu vida de una forma tan inesperada y empiezan a ocupar un lugar tan bonito que uno no sabe exactamente cÃ³mo explicarles lo mucho que significan. Y creo que eso me estÃ¡ pasando contigo.",
+    "Primero, quiero darte las gracias. Por escribir conmigo, por tu tiempo, por tu disposiciÃ³n, por cada conversaciÃ³n y por cada pequeÃ±a cosa que hemos ido compartiendo durante estas dos semanas en las que hemos tenido la oportunidad de conocernos un poquito mÃ¡s. Puede parecer poco tiempo cuando uno lo mira desde afuera, pero para mÃ­ ha sido suficiente para darme cuenta de que eres alguien a quien quiero muchÃ­simo en este espacio que estamos construyendo. HacÃ­a aÃ±os que no encontraba a alguien con quien pudiera escribir de esta manera, con tanta libertad, con tantas ganas y, sobre todo, con esa sensaciÃ³n de que siempre hay algo mÃ¡s que podemos crear juntos. No sabes cuÃ¡nto habÃ­a extraÃ±ado sentirme asÃ­. Me has devuelto unas ganas de escribir que creÃ­ que ya no iba a encontrar con tanta facilidad, y eso es algo que no pienso dar por sentado.",
+    "Hay algo en tu manera de ser que me inspira muchÃ­simo. No hablo solamente de cÃ³mo escribes, de las ideas que tienes o de la forma en la que llevas a Hannah, sino tambiÃ©n de tu personalidad, de tus gustos, de tu manera de expresarte y de esa esencia tuya que he podido ir descubriendo poco a poco. Me gusta encontrarme con alguien con quien puedo compartir tantas cosas, descubrir otras tantas y sorprenderme con las coincidencias que tenemos. A veces pienso que no es casualidad que seamos ambos Acuario, aunque tÃº tengas ese lado Hufflepuff que seguramente compensa bastante mi naturaleza Slytherin. Y me hace gracia pensar en todas esas pequeÃ±as coincidencias, en nuestros gustos compartidos y en las conversaciones que terminan llevÃ¡ndonos de un tema a otro. Son detalles que quizÃ¡ parecen insignificantes, pero que para mÃ­ hacen que conocerte sea todavÃ­a mÃ¡s especial.",
+    "TambiÃ©n quiero decirte algo que considero importante, y es que no quiero que tengas miedo de mÃ­. No quiero que sientas que debes medir cada palabra, cada decisiÃ³n o cada cosa que haces por temor a cÃ³mo pueda reaccionar. SÃ© que has pasado por situaciones que no han sido precisamente bonitas, que vienes de una experiencia que te hizo daÃ±o y de la que reciÃ©n has podido salir, y no pretendo ignorar todo lo que eso puede significar para ti. No conozco cada rincÃ³n de lo que has vivido, pero sÃ­ sÃ© que nadie deberÃ­a tener que acostumbrarse a recibir cariÃ±o acompaÃ±ado de miedo, incertidumbre o angustia. Mucho menos en un espacio que deberÃ­a ser de disfrute, creatividad y compaÃ±Ã­a. No quiero convertirme en otra persona de la que tengas que protegerte, ni quiero que nuestra experiencia termine siendo algo que te haga sentir que tienes que caminar con cuidado.",
+    "Y precisamente por eso quiero hablarte tambiÃ©n de ayer. SÃ© que estuve un poco cortante, que quizÃ¡ mis respuestas fueron mÃ¡s secas de lo habitual y que no tuve la misma disposiciÃ³n de siempre. No fue porque hayas hecho algo malo, ni porque haya dejado de disfrutar de tu compaÃ±Ã­a o de valorar lo que tenemos. La verdad es que estaba asustado. Me encontrÃ© lidiando con una inseguridad que no supe gestionar demasiado bien y terminÃ© dejando que se notara en mi manera de hablarte. Me doliÃ³ pensar en la posibilidad de que algÃºn dÃ­a pudieras marcharte, de que alguien de tu pasado regresara y que, por alguna razÃ³n, terminaras eligiendo volver a un lugar del que tanto te costÃ³ salir. SÃ© que me has asegurado que eso no va a pasar, y quiero confiar en lo que me dices. No quiero poner en duda tu palabra ni hacerte sentir que tienes que demostrarme constantemente que vas a quedarte.",
+    "Supongo que, a veces, cuando uno encuentra algo que le hace bien despuÃ©s de tanto tiempo, aparece tambiÃ©n el miedo de perderlo. Y ayer me ganÃ³ un poco ese miedo. Pero quiero aprender a manejarlo sin que termine afectÃ¡ndote, porque no serÃ­a justo que tuvieras que hacerte responsable de inseguridades que me corresponde trabajar a mÃ­. No quiero que sientas que tienes que quedarte por temor a lastimarme, ni que nuestra complicidad se convierta en una obligaciÃ³n. Quiero que estÃ©s aquÃ­ porque te nace, porque disfrutas de esto tanto como yo y porque encuentras en nuestra compaÃ±Ã­a un lugar al que te gusta regresar.",
+    "Quiero que sepas que valoro muchÃ­simo tu presencia. Que no eres simplemente alguien con quien comparto un personaje o con quien desarrollo una historia. DetrÃ¡s de Hannah hay una persona a la que he empezado a apreciar genuinamente, alguien cuya personalidad me interesa conocer, con quien me gusta conversar y a quien quiero seguir descubriendo mÃ¡s allÃ¡ de las circunstancias que nos hicieron coincidir. Me interesa la persona que eres, tus ocurrencias, tus gustos, tus pequeÃ±as manÃ­as, tus opiniones y hasta esas cosas que todavÃ­a no hemos tenido oportunidad de contarnos. Me gusta que podamos encontrar puntos en comÃºn, pero tambiÃ©n me gusta pensar que todavÃ­a nos quedan muchÃ­simas cosas por descubrir el uno del otro.",
+    "Y si hay algo que quisiera que nunca olvidaras es que no tienes que ganarte mi cariÃ±o siendo perfecta, estando siempre disponible o respondiendo de determinada manera. No tienes que tener un buen dÃ­a todo el tiempo, ni sentirte obligada a mantener una conversaciÃ³n cuando no tienes energÃ­a, ni pensar que un silencio va a cambiar lo que pienso de ti. Quiero que puedas ser tÃº misma, con tus dÃ­as buenos y malos, con tus momentos de entusiasmo y tambiÃ©n con aquellos en los que simplemente no tengas ganas de nada. No quiero que sientas que tienes que ofrecerme algo constantemente para que siga apreciÃ¡ndote. Ya hay muchas cosas de ti que valoro sin necesidad de pedirte absolutamente nada.",
+    "No sÃ© quÃ© tanto tiempo nos tenga reservado esta coincidencia, tampoco pretendo adelantarme a cosas que todavÃ­a no han sucedido. Lo Ãºnico que sÃ© es que, mientras me permitas estar aquÃ­, voy a quererte, a apreciarte y a disfrutar de todo lo que podamos compartir. Te voy a querer durante todo el tiempo que me permitas hacerlo, sin convertir ese cariÃ±o en una deuda, sin pedirte que me prometas eternidades y sin hacerte sentir que tienes que corresponderme de una manera determinada. Me basta con que podamos seguir construyendo algo bonito, con que podamos reÃ­rnos, escribir, compartir nuestras ideas y crear historias de las que ambos nos sintamos orgullosos.",
+    "Gracias por estas dos semanas. Gracias por hacerme sentir que todavÃ­a puedo emocionarme tanto con escribir junto a alguien, por inspirarme de esa manera y por recordarme que detrÃ¡s de cada personaje tambiÃ©n puede haber una conexiÃ³n humana muy bonita. Espero que sepas que tienes en mÃ­ a alguien que quiere verte disfrutar de esto, que quiere acompaÃ±arte y que jamÃ¡s quisiera que sintieras que debes tener miedo de ser tÃº misma conmigo.",
+    "Y perdÃ³name si ayer no supe demostrarte todo esto. A veces mi manera de protegerme termina siendo guardar distancia, cuando en realidad lo que quisiera es acercarme y decirte que tengo miedo, que me importas y que no quisiera perder algo que apenas estÃ¡ empezando a volverse tan especial para mÃ­. Estoy aprendiendo tambiÃ©n a no dejar que mis temores hablen mÃ¡s fuerte que el cariÃ±o que siento.",
+    "Te quiero muchÃ­simo. Y espero que, cuando pienses en mÃ­ y en este pequeÃ±o universo que estamos creando entre Hannah y mi personaje, puedas hacerlo con tranquilidad, sabiendo que aquÃ­ no tienes que defenderte de nada. Que quiero que te sientas cÃ³moda, querida, valorada y, sobre todo, libre de ser tÃº.",
+    "Me alegra muchÃ­simo haberte encontrado. Y si algo tengo claro es que no quiero que estas dos semanas sean solamente un recuerdo bonito, sino el comienzo de muchas otras historias, conversaciones, risas y momentos que todavÃ­a nos quedan por compartir.",
+    "Con muchÃ­simo cariÃ±o, siempre."
   ];
 
   const bloqueoEl = document.getElementById('carta-bloqueo');
@@ -161,7 +161,7 @@
             errorEl.textContent = 'PIN incorrecto varias veces. Espera 30 segundos para intentarlo de nuevo.';
           }
         } else if (errorEl) {
-          errorEl.textContent = `PIN incorrecto (${intentosFallidos}/${MAX_INTENTOS}). Inténtalo de nuevo.`;
+          errorEl.textContent = `PIN incorrecto (${intentosFallidos}/${MAX_INTENTOS}). IntÃ©ntalo de nuevo.`;
         }
       }
     } finally {

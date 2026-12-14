@@ -2,12 +2,12 @@
 const pathname = Astro.url.pathname;
 
 const links = [
-  { href: "/", label: "Inicio" },
-  { href: "/sobres", label: "10 Sobres" },
-  { href: "/vinilos", label: "5 Vinilos" },
-  { href: "/nota-diaria", label: "Nota del Día" },
-  { href: "/pizarra", label: "Pizarra" },
-  { href: "/carta", label: "🔒 Carta" }
+  { href: "/hannah-y-erik/", label: "Inicio" },
+  { href: "/hannah-y-erik/sobres", label: "10 Sobres" },
+  { href: "/hannah-y-erik/vinilos", label: "5 Vinilos" },
+  { href: "/hannah-y-erik/nota-diaria", label: "Nota del Día" },
+  { href: "/hannah-y-erik/pizarra", label: "Pizarra" },
+  { href: "/hannah-y-erik/carta", label: "🔒 Carta" }
 ];
 ---
 
@@ -18,7 +18,7 @@ const links = [
     <ul class="nav-links">
       {links.map((item) => {
         const isActive =
-          item.href === "/"
+          item.href === "/hannah-y-erik/"
             ? pathname === "/hannah-y-erik/" || pathname === "/hannah-y-erik" || pathname === ""
             : pathname.startsWith(item.href);
 

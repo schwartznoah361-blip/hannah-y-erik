@@ -5,8 +5,8 @@
   <div class="container">
     <!-- Bloqueo por PIN con candado visible arriba -->
     <div id="carta-bloqueo" class="carta-lock-card">
-      <div class="lock-candado-arriba" aria-hidden="true">ðŸ”’</div>
-      <p class="sans-caps lock-kicker">PRIVADA Â· PROTEGIDA CON PIN</p>
+      <div class="lock-candado-arriba" aria-hidden="true">🔒</div>
+      <p class="sans-caps lock-kicker">PRIVADA · PROTEGIDA CON PIN</p>
       <h2 class="script-font lock-title">Para User de Hannah</h2>
       <p class="lock-desc">
         Este rincón tiene candado y PIN. Escribe nuestro PIN secreto para abrir la carta.
@@ -19,12 +19,12 @@
           class="pin-input"
           inputmode="numeric"
           maxlength="12"
-          placeholder="â€¢â€¢â€¢â€¢"
+          placeholder="••••"
           aria-label="Ingresa el PIN de la carta privada"
           required
         />
         <button type="submit" id="carta-abrir-btn" class="sans-caps pin-btn">
-          ðŸ”’ ABRIR CARTA
+          🔒 ABRIR CARTA
         </button>
       </form>
 
@@ -34,7 +34,7 @@
     <!-- Carta desbloqueada -->
     <article id="carta-contenido" class="carta-papel" hidden>
       <div class="carta-encabezado">
-        <p class="sans-caps carta-kicker">ðŸ”’ CARTA PRIVADA Â· CON PIN</p>
+        <p class="sans-caps carta-kicker">🔒 CARTA PRIVADA · CON PIN</p>
         <h1 class="script-font carta-titulo">Para User de Hannah</h1>
         <span class="carta-adorno"></span>
       </div>
@@ -44,7 +44,7 @@
       <div class="carta-pie">
         <p class="script-font carta-firma">Mau</p>
         <button type="button" id="carta-bloquear-btn" class="sans-caps btn-bloquear">
-          ðŸ”’ VOLVER A BLOQUEAR
+          🔒 VOLVER A BLOQUEAR
         </button>
       </div>
     </article>
@@ -212,7 +212,7 @@
     box-shadow: 0 18px 38px rgba(109, 22, 21, 0.08);
   }
 
-  .lock-candado-arriba {
+      <div class="lock-candado-arriba" aria-hidden="true">🔒</div>
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -225,7 +225,7 @@
     font-size: 1.75rem;
   }
 
-  .lock-kicker {
+      <p class="sans-caps lock-kicker">PRIVADA · PROTEGIDA CON PIN</p>
     font-size: 0.72rem;
     letter-spacing: 0.18em;
     color: var(--salvia-gris, #739899);
@@ -318,7 +318,7 @@
     margin-bottom: 2rem;
   }
 
-  .carta-kicker {
+        <p class="sans-caps carta-kicker">🔒 CARTA PRIVADA · CON PIN</p>
     font-size: 0.72rem;
     letter-spacing: 0.18em;
     color: var(--salvia-gris, #739899);

@@ -11,22 +11,24 @@ function generarHashPin(pin) {
 <section id="sobres" class="section-sobres">
   <div class="container">
     <p class="sans-caps section-kicker">ESCENAS QUE ME RECUERDAN A TI</p>
-    <h2 class="script-font section-title">Diez Sobres de Cine & Amor</h2>
+    <h2 class="script-font section-title">Sobres de Cine & Amor</h2>
     <p class="section-desc">Toca cada sobre para romper el sello, ver nuestra escena y leer tu nota.</p>
 
     <div class="envelopes-grid">
       {SOBRES_PELICULAS.map((sobre, idx) => {
         const hashEsperado = generarHashPin(sobre.pin);
+        const esDorado = Boolean(sobre.dorado);
         return (
           <button
             type="button"
-            class="envelope-card bloqueado"
+            class={`envelope-card bloqueado${esDorado ? ' sobre-dorado' : ''}`}
             data-id={sobre.id ?? idx + 1}
             data-titulo={sobre.titulo}
             data-pelicula={sobre.pelicula}
             data-video={sobre.videoUrl}
             data-nota={sobre.nota}
             data-pin-hash={hashEsperado}
+            data-dorado={esDorado ? 'true' : 'false'}
             aria-label={`Abrir ${sobre.titulo}`}
           >
             <span class="pin-badge" data-pin-badge>🔒 PIN</span>
@@ -187,24 +189,24 @@ function generarHashPin(pin) {
   }
 
   function cerrarSobre() {
-  if (videoEl && typeof videoEl.pause === 'function') {
-    videoEl.pause();
-    videoEl.removeAttribute('src');
-  }
-  if (modal && typeof modal.close === 'function' && modal.open) {
-    modal.close();
-  }
-  cards.forEach((c) => {
-    c.classList.remove('is-open');
-    const tienePin = Boolean((c.dataset.pinHash || '').trim());
-    if (tienePin) {
-      c.classList.remove('desbloqueado');
-      c.classList.add('bloqueado');
-      const badge = c.querySelector('[data-pin-badge]');
-      if (badge) badge.textContent = '🔒 PIN';
+    if (videoEl && typeof videoEl.pause === 'function') {
+      videoEl.pause();
+      videoEl.removeAttribute('src');
     }
-  });
-}
+    if (modal && typeof modal.close === 'function' && modal.open) {
+      modal.close();
+    }
+    cards.forEach((c) => {
+      c.classList.remove('is-open');
+      const tienePin = Boolean((c.dataset.pinHash || '').trim());
+      if (tienePin) {
+        c.classList.remove('desbloqueado');
+        c.classList.add('bloqueado');
+        const badge = c.querySelector('[data-pin-badge]');
+        if (badge) badge.textContent = '🔒 PIN';
+      }
+    });
+  }
 
   const desbloqueadosIniciales = leerDesbloqueados();
 
@@ -276,23 +278,23 @@ function generarHashPin(pin) {
 
 <style>
   .section-sobres {
-  position: relative;
-  background-color: #7E7458;
-  background-image:
-    linear-gradient(
-      180deg,
-      rgba(56, 34, 28, 0.44) 0%,
-      rgba(92, 82, 58, 0.36) 52%,
-      rgba(52, 32, 26, 0.48) 100%
-    ),
-    url('/assets/fondo-campestre.png');
-  background-size: cover;
-  background-position: center bottom;
-  background-repeat: no-repeat;
-  color: var(--papel-crema);
-  padding: 5.5rem 1.5rem;
-  text-align: center;
-}
+    position: relative;
+    background-color: #7E7458;
+    background-image:
+      linear-gradient(
+        180deg,
+        rgba(56, 34, 28, 0.44) 0%,
+        rgba(92, 82, 58, 0.36) 52%,
+        rgba(52, 32, 26, 0.48) 100%
+      ),
+      url('/assets/fondo-campestre.png');
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    color: var(--papel-crema);
+    padding: 5.5rem 1.5rem;
+    text-align: center;
+  }
 
   .container {
     max-width: 1080px;
@@ -421,6 +423,39 @@ function generarHashPin(pin) {
 
   .envelope-card.is-open .env-seal {
     opacity: 0;
+  }
+
+  /* Sobre XI dorado */
+  .envelope-card.sobre-dorado {
+    background: linear-gradient(145deg, #f7e59e, #cfa335);
+    outline: 2px solid #fff0b8;
+    box-shadow: 0 14px 30px rgba(218, 152, 50, 0.45);
+  }
+
+  .envelope-card.sobre-dorado .env-flap {
+    background: #e6c667;
+  }
+
+  .envelope-card.sobre-dorado .env-body {
+    background: linear-gradient(180deg, #fff4c2, #dfb443);
+  }
+
+  .envelope-card.sobre-dorado .env-letter-peek {
+    background: #fffdf5;
+    border-color: #d4af37;
+    color: #6b4c06;
+  }
+
+  .envelope-card.sobre-dorado .env-seal {
+    background: radial-gradient(circle at 35% 30%, #fff3bd, #b68419);
+    color: #462f02;
+    border: 1px solid #fff4c4;
+  }
+
+  .envelope-card.sobre-dorado .pin-badge {
+    background: #fff8dc;
+    color: #6b4c06;
+    border-color: #d4af37;
   }
 
   /* Cajita del PIN */

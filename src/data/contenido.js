@@ -13,7 +13,7 @@
   ]
 };
 
-// 10 Sobres con clips de películas románticas + tus mensajes + PIN diario
+// 11 Sobres con clips de películas románticas (incluye Sobre XI dorado) + tus mensajes + PIN diario
 export const SOBRES_PELICULAS = [
   {
     id: 1,
@@ -94,6 +94,15 @@ export const SOBRES_PELICULAS = [
     videoUrl: "/hannah-y-erik/videos/bridget-jones.mp4",
     nota: "No tienes que ser distinta, ni más perfecta, ni menos complicada. Me gustas así. Y, por si todavía no te lo he dicho lo suficiente, me gustas muchísimo.",
     pin: "4485"
+  },
+  {
+    id: 11,
+    titulo: "Sobre XI",
+    pelicula: "Nuestro final favorito",
+    videoUrl: "/hannah-y-erik/videos/sobre-dorado.mp4",
+    nota: "Este sobre dorado es para recordarte que, sin importar cuántas películas veamos, la mejor historia sigue siendo la nuestra.",
+    pin: "9999",
+    dorado: true
   }
 ];
 
